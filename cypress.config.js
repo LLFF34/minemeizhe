@@ -1,5 +1,6 @@
 const { defineConfig } = require('cypress');
-const path = require('path') ;
+const fs = require('fs');
+const path = require('path');
 
 
 module.exports = defineConfig({
@@ -8,10 +9,32 @@ module.exports = defineConfig({
     specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
     viewportWidth: 1440,
     viewportHeight: 900,
-    video: true,
+    video: false,
     videoUploadOnPasses: false,
-    retries: 1, 
+    reporter: 'mochawesome',
+    reporterOptions: {
+      reportDir: 'mochawesome-report',
+      reportFilename: 'mochawesome',
+      overwrite: false, 
+      json: true,
+      quiet: true,
+    },
     setupNodeEvents(on, config) {
+      
+      //清理旧的mochawesome-report目录
+      on('before:run', () => {
+        // 清理mochawesome-report目录
+        console.log('开始前清理mochawesome-report目录');
+        //const reportPath = path.join(__dirname, 'mochawesome-report');
+
+         // 清理旧的测试报告
+        if (fs.existsSync('C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report')) {
+        fs.rmSync('C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report', { recursive: true });
+      }
+    
+      })
+
+
       on('before:browser:launch', (browser, launchOptions) => {
         if (browser.name === 'chrome') {
           launchOptions.args.push('--disable-blink-features=AutomationControlled');
@@ -19,6 +42,7 @@ module.exports = defineConfig({
         }
         return launchOptions;
       });
+
       on('task', {
         generateReport: () => {
           try {
@@ -32,15 +56,5 @@ module.exports = defineConfig({
     },
 
   },
-  reporter: 'mochawesome',
-  reporterOptions: {
-    overwrite: false, // 开启覆盖模式overwrite: false,
-    html: false,
-    json: true,
-    reportDir: 'mochawesome-report',
-    reportFilename: 'mochawesome',
-    quiet: false,
-    reportTitle: '测试报告',
-    reportPageTitle: '测试报告页面'
-  }
+ 
 });

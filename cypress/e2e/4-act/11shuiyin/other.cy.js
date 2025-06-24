@@ -6,15 +6,15 @@ export const otheroperations= () => {
     //进入水印活动列表页面
     cy.visit("https://meizhe.meideng.net/shuiyin-new/running");
 
+        //点击新功能引导，我知道了
+        cy.contains('我知道了').should('be.visible').click();
+
      // 处理"多尺寸水印上线"弹窗
      cy.get('body').then($body => {
         if ($body.find(':contains("多尺寸水印上线啦")').length) {
             cy.contains('我知道了').click();
         }
     });
-
-    //点击新功能引导，我知道了
-    cy.contains('我知道了').should('be.visible').click();
 
     
     //点击更多
@@ -67,7 +67,7 @@ export const otheroperations= () => {
     cy.contains('已结束列表').should('be.visible').click();
 
     //验证当前页面url
-
+    cy.url().should('include', '/shuiyin-new/stopped');
 
     //点击永久删除
     cy.contains('永久删除').should('be.visible').eq(0).click();

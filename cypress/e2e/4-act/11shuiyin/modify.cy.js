@@ -29,16 +29,22 @@ export const modifyWatermark = () => {
       cy.contains('高级版').should('be.visible').eq(0).click().wait(2000);
 
       //点击第三个模板
-      cy.get('div.Q8_T2tj0._3WEGmgu3.TeWGv5Dl.mzc-row-container').should('be.visible').eq(4).click().wait(2000);
+      cy.get('div.Q8_T2tj0._3WEGmgu3.TeWGv5Dl.mzc-row-container').should('be.visible').eq(0).click().wait(2000);
 
       //弹层提示[确定]应用
       cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').should('be.visible').eq(0).click();
 
       //找到水印模板中的到手价
-      cy.contains('这是一行利益点文案').should('be.visible').click(); 
+      cy.contains('文本').should('be.visible').click(); 
+
+      //添加文本统一描述
+      cy.contains('统一描述').should('be.visible').click(); 
 
       //输入框内退格
       cy.get('textarea.BMwJojif.mzc-always-show-scroller').eq(0).type('{backspace}');
+
+      //输入框内输入文案
+      cy.get('textarea.BMwJojif.mzc-always-show-scroller').eq(0).type('测试文案');
 
       //点击左侧导航栏素材按钮
       cy.contains('素材').should('be.visible').click();

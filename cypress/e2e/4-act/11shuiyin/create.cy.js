@@ -60,29 +60,41 @@ export const createWatermark = () => {
          //点击第一个选择商品
          cy.contains('选择商品').eq(0).click();
 
+         //如果没有弹窗，则继续执行
+// 这段代码的作用是检查页面中是否存在特定的提示弹窗。
+// 首先，使用 cy.get('body') 获取整个页面的 body 元素。
+// 然后通过 .then($div) 进入一个回调函数，在这个回调函数中操作 $body 元素。
+// 在回调函数里，使用 $div.find(':contains("商品已参加其他同类水印计划，本计划开始时将自动应用此水印，是否加入？")') 查找页面中是否包含指定文本的元素。
+// 如果找到的元素数量大于 0，说明存在该提示弹窗，此时使用 cy.contains('确定').eq(0).click() 点击弹窗中的第一个“确定”按钮。
+cy.get('div').then($div => {
+    if ($div.find(':contains("商品已参加其他同类水印计划，本计划开始时将自动应用此水印，是否加入？")').length) {
+        cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').eq(0).click();
+    }
+})
+        
+
          //点击仓库中
          cy.contains('仓库中').click();
 
          //点击第一个选择商品
          cy.contains('选择商品').eq(0).click();
 
-         //点击确定
-         cy.contains('确定').click();
-
-
-         //如果没有弹窗，则继续执行
-         cy.get('body').then($body => {
-            if (!$body.find(':contains("商品已参加其他同类水印计划，本计划开始时将自动应用此水印，是否加入")').length) {
-                cy.contains('确定').click();
+         cy.get('div').then($div => {
+            if ($div.find(':contains("商品已参加其他同类水印计划，本计划开始时将自动应用此水印，是否加入？")').length) {
+                cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').eq(0).click();
             }
-         })
+        })
+         //点击确定
+         cy.get('div.MdjTA3xO._1RoRMXu4.TeWGv5Dl.mzc-row-container').click();
 
-         //选择模板
-         cy.contains('高级版').click();
-         cy.get('button.Qrqqj4b8.LUPy_X9w').should('be.visible').eq(0).click().wait(2000);
+
+         //点击高级版筛选模板
+         //cy.contains('高级版').click();
+         //点击模板
+        // cy.get('div.q8_t2tj0._3wegmgu3.tewgv5dl.mzc-row-container').first().click().wait(2000);
 
          //弹层提示点击确定
-         cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').should('be.visible').click();
+         //cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').should('be.visible').click();
 
          //点击下一步发布
          cy.contains('下一步 发布').should('be.visible').click();

@@ -5,6 +5,7 @@ const generator = require('mochawesome-report-generator');
 const fs = require('fs');
 const path = require('path');
 
+
 // ================= 配置常量 =================
 const CONFIG = {
   REPORT_DIR: 'C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report',
@@ -12,32 +13,38 @@ const CONFIG = {
   FEISHU_WEBHOOK: 'https://open.feishu.cn/open-apis/bot/v2/hook/f131644d-a3a1-48d6-a96d-ccd87a72291b'
 };
 
+// 工具函数：获取完整的报告文件路径
+const getReportFilePath = (pattern) => path.join(CONFIG.REPORT_DIR, pattern);
 
 // ================= 核心功能 =================
 async function generateReport() {
   try {
+
+    // 打印配置信息
+    console.log('当前配置:', CONFIG);
     console.log('开始生成测试报告...');
-  
     
     // 1. 确保目录存在
     if (!fs.existsSync(CONFIG.REPORT_DIR)) {
       console.log(`报告目录不存在，将创建: ${CONFIG.REPORT_DIR}`);
       fs.mkdirSync(CONFIG.REPORT_DIR, { recursive: true });
     }
-    
+
 // 2. 查找所有测试结果文件
-const jsonFiles = await glob(path.join(CONFIG.REPORT_DIR, CONFIG.REPORT_PATTERN));
-if (jsonFiles.length === 0) {
-  console.error('未找到任何测试结果文件，请检查配置路径和模式。');
-  throw new Error('未找到测试结果文件');
-}
+console.log('正在查找报告文件:', getReportFilePath(CONFIG.REPORT_PATTERN));
+    const jsonFiles = await glob(getReportFilePath(CONFIG.REPORT_PATTERN));
+    console.log('找到的报告文件:', jsonFiles);
+    if (jsonFiles.length === 0) {
+      console.error('未找到任何测试结果文件，请检查配置路径和模式。');
+      throw new Error('未找到测试结果文件');
+    }
 
 // 3. 合并所有测试结果文件
-console.log('正在合并测试结果文件...');
-const mergedReport = await merge({
-  files: ['mochawesome-report/*.json'],  // 确保使用通配符匹配子目录
-  output: 'mochawesome-report/mochawesome.json'
-});
+ console.log('正在合并测试结果文件...');
+ const mergedReport = await merge({
+   files: jsonFiles,
+   output: getReportFilePath('mochawesome-merged.json')
+ });
 
 // 4. 生成 HTML 报告
 console.log('正在生成 HTML 报告...');

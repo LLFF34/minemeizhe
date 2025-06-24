@@ -6,7 +6,7 @@ export class BaseWatermarkTest {
   }
 
   modifyact() {
-    return require('../11shuiyin/acttime.cy.js').modifyact();
+    return require('../11shuiyin/modifyact.cy.js').modifyact();
   }
 
   modifyWatermark() {
