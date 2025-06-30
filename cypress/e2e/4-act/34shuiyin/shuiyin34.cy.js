@@ -1,5 +1,5 @@
 import "cypress-real-events";
-import { setupTest } from '../common.js';
+import { setupTest } from '../../common.js';
 import { BaseWatermarkTest } from '../common/baseWatermark.js';
 import { create34Watermark } from './create34.cy.js';
 
@@ -30,7 +30,7 @@ describe("3:4水印功能完整流程测试", () => {
     watermarkTest.addproducts();
   });
 
-  it.only("6. 复制活动", () => {
+  it("6. 复制活动", () => {
     watermarkTest.copyactivity();
   });
 

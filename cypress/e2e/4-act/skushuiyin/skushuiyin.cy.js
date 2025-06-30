@@ -1,5 +1,5 @@
 import "cypress-real-events";
-import { setupTest } from '../common.js';
+import { setupTest } from '../../common.js';
 import { BaseWatermarkTest } from '../common/baseWatermark.js';
 import { createSkuWatermark } from './createsku.cy.js';
 

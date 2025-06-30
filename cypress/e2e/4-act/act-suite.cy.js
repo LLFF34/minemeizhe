@@ -1,5 +1,5 @@
 
-import { setupTest } from './common.js';
+import { setupTest } from '../common.js';
 import { BaseWatermarkTest } from './common/baseWatermark.js';
 import 'cypress-real-events/support';
 
@@ -58,6 +58,19 @@ describe('水印功能测试套件', () => {
     watermarkTest.restartWatermark();
     watermarkTest.addproducts();
   });
+
+  it.only('运行sku水印', () => {
+    cy.log('测试开始');
+    const watermarkTest = new BaseWatermarkTest('sku');
+    watermarkTest.createSkuWatermark();
+    watermarkTest.modifyact();
+    watermarkTest.modifyWatermark();
+    watermarkTest.restartWatermark();
+    watermarkTest.addproducts();
+  });
+
+
+
 
   //测试报告生成
   afterEach(() => {

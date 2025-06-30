@@ -41,7 +41,9 @@ export class BaseWatermarkTest {
     return require('../112334shuiyin/create112334.cy.js').create112334Watermark();
   }
 
-  
+  createSkuWatermark() {
+    return require('../skushuiyin/createsku.cy.js').createSkuWatermark();
+  }
 
 
 }
