@@ -1,4 +1,5 @@
 export const otheroperations= () => {
+    cy.log('其他操作');
 
     cy.wait(18000);
 
@@ -41,17 +42,19 @@ export const otheroperations= () => {
     // 验证文件是否存在
     cy.readFile(`cypress/downloads/${expectedFileName}`, { timeout: 10000 }).should('exist');
 
-
+    //点击未结束列表
+    cy.contains('未结束列表').should('be.visible').click(); 
+    cy.wait(3000);
     //点击更多按钮
     cy.contains('更多').should('be.visible').eq(0).click();
 
     //点击保存模板按钮
-    cy.contains('保存模板').should('be.visible').eq(0).click();
+    cy.get('a._2mM0Ozeq._2PjJrvQ_').should('be.visible').eq(1).click();
     cy.wait(2000);
 
     //确认保存成功
     cy.contains('保存成功').should('be.visible');
-    //点击我的模板
+    //弹窗显示点击查看我的模板
     cy.contains('查看我的模板').should('be.visible').click();
     cy.wait(3000);
 

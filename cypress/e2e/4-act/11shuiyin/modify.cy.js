@@ -1,10 +1,14 @@
 export const modifyWatermark = () => {
 
-      cy.wait(18000);
+      cy.wait(10000);
 
       // "修改1:1水印活动" 
+      cy.log('修改水印');
       //进入水印活动列表页面
       cy.visit("https://meizhe.meideng.net/shuiyin-new/running");
+
+        //点击新功能引导，我知道了
+        cy.contains('我知道了').should('be.visible').click();
 
        // 处理"多尺寸水印上线"弹窗
     cy.get('body').then($body => {
@@ -13,8 +17,7 @@ export const modifyWatermark = () => {
       }
   });
 
-      //点击新功能引导，我知道了
-      cy.contains('我知道了').should('be.visible').click();
+    
 
       //点击修改水印按钮
       cy.contains('修改水印').should('be.visible').eq(0).click();

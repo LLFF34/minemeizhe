@@ -36,17 +36,13 @@ describe("1:1水印功能完整流程测试", () => {
     it("7. 其他操作（保存模板/永久删除）", () => {
         watermarkTest.otheroperations();
     });
-
-
-    after(() => {
-        cy.log('测试套件结束，开始生成报告');
-        cy.task('generateReport').then((result) => {
-          if (result.success) {
-            cy.log('测试报告生成成功');
-          }
-        })
-         
-      });
     
-  
+    after(() => {
+      cy.task('generateReport').then((result) => {
+        
+          cy.wait(20000); // 确保报告文件完全写入
+          cy.log(`报告文件已生成: ${result.reportPath}`);
+        
+      });
+    });
 });

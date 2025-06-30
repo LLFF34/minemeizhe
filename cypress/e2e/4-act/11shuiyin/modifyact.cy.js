@@ -1,17 +1,19 @@
 export const modifyact = () => {
     // 确认当前所在页面是水印活动列表页面
     cy.visit("https://meizhe.meideng.net/shuiyin-new/running");
-    cy.wait(3000);
+    cy.wait(10000);
+    cy.log('修改水印信息');
 
-    // 点击新功能引导，我知道了
+    //点击新功能引导，我知道了
     cy.contains('我知道了').should('be.visible').click();
 
     // 处理"多尺寸水印上线"弹窗
     cy.get('body').then($body => {
-        if ($body.find(':contains("多尺寸水印上线啦")').length) {
-            cy.contains('我知道了').click();
-        }
-    });
+       if ($body.find(':contains("多尺寸水印上线啦")').length) {
+           cy.contains('我知道了').click();
+       }
+   });
+
 
     // hover悬停水印时间
     cy.get('div.uaxnSlQq._3WEGmgu3.mzc-row-container.mzc-margin.mzc-margin-small')

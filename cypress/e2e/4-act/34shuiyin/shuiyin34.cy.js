@@ -10,7 +10,7 @@ describe("3:4水印功能完整流程测试", () => {
     setupTest();
   });
 
-  it.only("1. 创建水印", () => {
+  it("1. 创建水印", () => {
     create34Watermark();
   });
 
@@ -30,7 +30,7 @@ describe("3:4水印功能完整流程测试", () => {
     watermarkTest.addproducts();
   });
 
-  it("6. 复制活动", () => {
+  it.only("6. 复制活动", () => {
     watermarkTest.copyactivity();
   });
 

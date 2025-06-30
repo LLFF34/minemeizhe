@@ -2,8 +2,11 @@ export const copyactivity= () => {
     
   cy.wait(18000);
       // 复制活动
+      cy.log('复制活动');
       // 确认当前所在页面是水印活动列表页面
     cy.visit("https://meizhe.meideng.net/shuiyin-new/running");
+
+    
 
      // 处理"多尺寸水印上线"弹窗
      cy.get('body').then($body => {
@@ -12,8 +15,10 @@ export const copyactivity= () => {
       }
   });
 
-    //点击新功能引导，我知道了
-    cy.contains('我知道了').should('be.visible').click();
+  //点击新功能引导，我知道了
+  cy.contains('我知道了').should('be.visible').click();
+
+    
 
     //点击更多按钮 
     cy.contains('更多').should('be.visible').click();

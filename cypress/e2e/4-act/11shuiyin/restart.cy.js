@@ -1,6 +1,7 @@
 export const restartWatermark = () => {
     // 结束活动/重开活动
-    cy.wait(18000);
+    cy.wait(10000);
+    cy.log('结束并重开水印');
 
     // 进入水印活动列表页面
     cy.visit("https://meizhe.meideng.net/shuiyin-new/running");
@@ -53,7 +54,10 @@ export const restartWatermark = () => {
 
     // 进入已结束活动列表
     cy.contains('已结束列表').should('be.visible').click();
-    cy.wait(30000);
+    cy.wait(60000);
+
+    //刷新页面
+    cy.reload();
 
     // 点击重开按钮
     cy.contains('重开水印').should('be.visible').eq(0).click();

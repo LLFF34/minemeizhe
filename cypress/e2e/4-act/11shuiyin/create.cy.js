@@ -3,6 +3,7 @@ export const createWatermark = () => {
 
         // 创建水印活动
         // 检查页面是否有主图水印按钮并点击
+        cy.log('创建水印');
     cy.contains('主图水印').should('be.visible').click();
     cy.wait(7000);
         

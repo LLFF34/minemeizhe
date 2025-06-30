@@ -40,7 +40,7 @@
     "cy:run": "cypress run --spec cypress/e2e/4-act/act-suite.cy.js ",
     "report:clean": "rimraf mochawesome-report",
     "report:generate": "node ./utils/generate-feishu-report.js",
-    "test": "npm run report:clean && npm run cy:run && npm run report:generate ",
+    "test": "npm run report:clean && npm run cy:run ",
     "pretest": "rimraf mochawesome-report",
     "test-and-report": "cypress run --reporter mochawesome && node merge-reports.js && node utils/generate-feishu-report.js"
   }

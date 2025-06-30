@@ -13,8 +13,8 @@ const CONFIG = {
   FEISHU_WEBHOOK: 'https://open.feishu.cn/open-apis/bot/v2/hook/f131644d-a3a1-48d6-a96d-ccd87a72291b'
 };
 
-// 工具函数：获取完整的报告文件路径
-const getReportFilePath = (pattern) => path.join(CONFIG.REPORT_DIR, pattern);
+
+
 
 // ================= 核心功能 =================
 async function generateReport() {
@@ -24,6 +24,7 @@ async function generateReport() {
     console.log('当前配置:', CONFIG);
     console.log('开始生成测试报告...');
     
+  
     // 1. 确保目录存在
     if (!fs.existsSync(CONFIG.REPORT_DIR)) {
       console.log(`报告目录不存在，将创建: ${CONFIG.REPORT_DIR}`);
@@ -31,8 +32,19 @@ async function generateReport() {
     }
 
 // 2. 查找所有测试结果文件
-console.log('正在查找报告文件:', getReportFilePath(CONFIG.REPORT_PATTERN));
-    const jsonFiles = await glob(getReportFilePath(CONFIG.REPORT_PATTERN));
+console.log('正在查找报告文件:', path.join(CONFIG.REPORT_DIR, CONFIG.REPORT_PATTERN));
+    // Change to use absolute path pattern
+    // 使用更宽松的文件匹配模式
+    const jsonFiles = glob.sync(path.join(CONFIG.REPORT_DIR, CONFIG.REPORT_PATTERN), { 
+      nodir: true,
+      absolute: true
+    });
+    
+    // 添加文件存在检查
+    if (!jsonFiles.length) {
+      console.error(`在目录 ${CONFIG.REPORT_DIR} 中未找到匹配 ${CONFIG.REPORT_PATTERN} 的报告文件`);
+      process.exit(1);
+    }
     console.log('找到的报告文件:', jsonFiles);
     if (jsonFiles.length === 0) {
       console.error('未找到任何测试结果文件，请检查配置路径和模式。');
@@ -43,7 +55,7 @@ console.log('正在查找报告文件:', getReportFilePath(CONFIG.REPORT_PATTERN
  console.log('正在合并测试结果文件...');
  const mergedReport = await merge({
    files: jsonFiles,
-   output: getReportFilePath('mochawesome-merged.json')
+   output: path.join(CONFIG.REPORT_DIR, 'merged-report.json'),
  });
 
 // 4. 生成 HTML 报告
@@ -57,26 +69,54 @@ await generator.create(mergedReport, {
 const { stats } = mergedReport;
 const { tests, passes, failures, duration } = stats;
 const passRate = ((passes / tests) * 100).toFixed(2);
-        // 5. 准备飞书消息
-    const message = {
-      msg_type: "post",
-      content: {
-        post: {
-          zh_cn: {
-            title: `${failures > 0 ? '❌' : '✅'}美折水印测试报告汇总`,
-            content: [
-              [{tag: "text",text: `总用例数: ${tests}`}],
-              [{tag: "text",text: `通过数: ${passes}`}],
-              [{tag: "text",text: `失败数: ${failures}`}],
-              [{tag: "text",text: `通过率: ${passRate}%`}],
-              [{tag: "text",text: `用时: ${(duration / 1000).toFixed(2)} 秒`}],
-              [{tag: "text",text: `测试时间: ${new Date().toLocaleString()}`}],
-              [{tag: "text",text: `报告路径: ${path.join(CONFIG.REPORT_DIR, 'mochawesome.html')}`}]
-            ]
+
+// 提取失败用例详情
+const failedTests = [];
+mergedReport.results.forEach(result => {
+  if (result.suites && result.suites.length) {
+    result.suites.forEach(suite => {
+      if (suite.tests && suite.tests.length) {
+        suite.tests.forEach(test => {
+          if (test.state === 'failed') {
+            failedTests.push({
+              suite: suite.title,
+              test: test.title
+            });
           }
-        }
+        });
       }
-    };
+    });
+  }
+});
+
+// 5. 准备飞书消息
+const message = {
+  msg_type: "post",
+  content: {
+    post: {
+      zh_cn: {
+        title: `${failures > 0 ? '❌' : '✅'}美折水印测试报告汇总`,
+        content: [
+          [{tag: "text",text: `总用例数: ${tests}`}],
+          [{tag: "text",text: `通过数: ${passes}`}],
+          [{tag: "text",text: `失败数: ${failures}`}],
+          [{tag: "text",text: `通过率: ${passRate}%`}],
+          [{tag: "text",text: `用时: ${(duration / 1000).toFixed(2)} 秒`}],
+          [{tag: "text",text: `测试时间: ${new Date().toLocaleString()}`}],
+          [{tag: "text",text: `报告路径: ${path.join(CONFIG.REPORT_DIR, 'mochawesome.html')}`}],
+          // 添加失败用例详情
+          ...(failures > 0 ? [
+            [{tag: "text", text: "\n 失败用例详情:"}],
+            ...failedTests.map(item => [
+              {tag: "text", text: `- 套件: ${item.suite}`},
+              {tag: "text", text: `  用例: ${item.test}`}
+            ])
+          ] : [])
+        ]
+      }
+    }
+  }
+};
 
     // 6. 发送飞书消息
     console.log('正在发送飞书报告...');
@@ -95,5 +135,5 @@ const passRate = ((passes / tests) * 100).toFixed(2);
 }
 
 // 直接导出函数
-
+generateReport();
 module.exports = generateReport;

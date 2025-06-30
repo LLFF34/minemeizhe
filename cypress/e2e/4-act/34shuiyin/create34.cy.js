@@ -22,9 +22,7 @@ export const create34Watermark = () => {
     cy.contains('高级版').should('be.visible').click();
 
     // 悬停在第一个水印模板上并点击1:1水印按钮
-    cy.get('div.nVWvCqpy').eq(0).realHover();
-
-    cy.get('div.nVWvCqpy').should('be.visible');
+    cy.get('div.nVWvCqpy').eq(1).realHover();
 
     //点击3:4水印按钮
     cy.get('div.OrDuyDN3._3WEGmgu3.TeWGv5Dl.mzc-row-container.mzc-margin.mzc-margin-small').should('be.visible').eq(2).click();

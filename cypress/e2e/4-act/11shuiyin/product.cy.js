@@ -1,9 +1,15 @@
 export const addproducts = () => {
 
-    cy.wait(18000);
+    cy.wait(10000);
     // 添加商品
+    cy.log('添加删除商品');
     // 确认当前所在页面是水印活动列表页面
     cy.visit("https://meizhe.meideng.net/shuiyin-new/running");
+
+    
+
+    //点击新功能引导，我知道了
+    cy.contains('我知道了').should('be.visible').click();
     
 
      // 处理"多尺寸水印上线"弹窗
@@ -13,15 +19,18 @@ export const addproducts = () => {
         }
     });
 
-
-    //点击新功能引导，我知道了
-    cy.contains('我知道了').should('be.visible').click();
-
     // 点击添加商品按钮
     cy.contains('添加商品').eq(0).click();
 
     // 点击第一个选择商品s
     cy.contains('选择商品').eq(0).click();
+    
+    // 商品重复选择弹窗
+    cy.get('div').then($div => {
+        if ($div.find(':contains("商品已参加其他同类水印计划，本计划开始时将自动应用此水印，是否加入？")').length) {
+            cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').eq(0).click();
+        }
+    })
 
     // 点击仓库中
     cy.contains('仓库中').click();
