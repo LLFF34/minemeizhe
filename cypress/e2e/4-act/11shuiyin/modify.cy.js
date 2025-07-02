@@ -6,6 +6,7 @@ export const modifyWatermark = () => {
       cy.log('修改水印');
       //进入水印活动列表页面
       cy.visit("https://meizhe.meideng.net/shuiyin-new/running");
+      cy.wait(10000);
 
         //点击新功能引导，我知道了
         cy.contains('我知道了').should('be.visible').click();

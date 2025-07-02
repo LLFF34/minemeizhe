@@ -59,7 +59,7 @@ describe('水印功能测试套件', () => {
     watermarkTest.addproducts();
   });
 
-  it.only('运行sku水印', () => {
+  it('运行sku水印', () => {
     cy.log('测试开始');
     const watermarkTest = new BaseWatermarkTest('sku');
     watermarkTest.createSkuWatermark();
