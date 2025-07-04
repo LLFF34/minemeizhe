@@ -41,6 +41,7 @@
     "report:clean": "rimraf mochawesome-report",
     "report:generate": "node ./utils/generate-feishu-report.js",
     "test": "npm run report:clean && npm run cy:run ",
+    "testsy": "npm run report:clean && npx cypress run --spec cypress/e2e/ymjiazaijieguo.cy.js ",
     "pretest": "rimraf mochawesome-report",
     "test-and-report": "cypress run --reporter mochawesome && node merge-reports.js && node utils/generate-feishu-report.js"
   }

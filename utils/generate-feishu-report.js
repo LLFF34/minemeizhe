@@ -104,6 +104,8 @@ const message = {
           [{tag: "text",text: `用时: ${(duration / 1000).toFixed(2)} 秒`}],
           [{tag: "text",text: `测试时间: ${new Date().toLocaleString()}`}],
           [{tag: "text",text: `报告路径: ${path.join(CONFIG.REPORT_DIR, 'mochawesome.html')}`}],
+          // 添加查看截图路径
+          [{tag: "text",text: `截图路径: ${path.join('C:\Users\zhanglu\meizhe2025\cypress\screenshots')}`}],
           // 添加失败用例详情
           ...(failures > 0 ? [
             [{tag: "text", text: "\n 失败用例详情:"}],

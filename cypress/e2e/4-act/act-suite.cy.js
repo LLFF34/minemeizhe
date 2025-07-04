@@ -75,7 +75,6 @@ describe('水印功能测试套件', () => {
   //测试报告生成
   afterEach(() => {
     cy.log('测试结束');
-    cy.wait(300000);
   });
 
   // 测试套件结束后生成报告并发送到飞书
@@ -83,8 +82,7 @@ describe('水印功能测试套件', () => {
     cy.log('测试套件结束，开始发送报告');
     cy.task('generateReport').then((result) => {
       if (result.success) {
-        cy.log('测试报告生成成功');
-
+        cy.log('测试报告生成成功，开始发送到飞书');
        
       }
     })

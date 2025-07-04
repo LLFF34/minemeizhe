@@ -9,11 +9,7 @@ export const create34Watermark = () => {
     
 
       // 处理"多尺寸水印上线"弹窗
-      cy.get('body').then($body => {
-        if ($body.find(':contains("多尺寸水印上线啦")').length) {
-            cy.contains('我知道了').click();
-        }
-    });
+      cy.closeWatermarkAlert();
     
     // 等待页面跳转跳到指定 URL
     cy.url().should('include', 'shuiyin-new/template');

@@ -25,3 +25,11 @@
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
 import 'cypress-real-events/support';
+
+Cypress.Commands.add('closeWatermarkAlert', () => {
+  cy.get('body').then($body => {
+    if ($body.find(':contains("多尺寸水印上线啦")').length) {
+      cy.contains('我知道了').click();
+    }
+  });
+});
