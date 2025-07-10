@@ -5,7 +5,7 @@ import { create23Watermark } from './create23.cy.js';
 
 const watermarkTest = new BaseWatermarkTest('3:4');
 
-describe("3:4水印功能完整流程测试", () => {
+describe("2:3水印功能完整流程测试", () => {
   beforeEach(() => {
     setupTest();
   });

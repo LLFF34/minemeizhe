@@ -6,6 +6,12 @@ export const create23Watermark = () => {
     cy.contains('主图水印').should('be.visible').click();
     cy.wait(7000);
 
+    //点击新功能引导，我知道了
+  cy.contains('我知道了').should('be.visible').click();
+    
+  // 处理"多尺寸水印上线"弹窗
+  cy.closeWatermarkAlert();
+
     // 等待页面跳转跳到指定 URL
     cy.url().should('include', 'shuiyin-new/template');
     

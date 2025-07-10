@@ -37,12 +37,5 @@ describe("1:1水印功能完整流程测试", () => {
         watermarkTest.otheroperations();
     });
     
-    after(() => {
-      cy.task('generateReport').then((result) => {
-        
-          cy.wait(20000); // 确保报告文件完全写入
-          cy.log(`报告文件已生成: ${result.reportPath}`);
-        
-      });
-    });
+    
 });

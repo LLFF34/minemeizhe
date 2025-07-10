@@ -10,7 +10,7 @@ const path = require('path');
 const CONFIG = {
   REPORT_DIR: 'C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report',
   REPORT_PATTERN: 'mochawesome.json',
-  FEISHU_WEBHOOK: 'https://open.feishu.cn/open-apis/bot/v2/hook/f131644d-a3a1-48d6-a96d-ccd87a72291b'
+  FEISHU_WEBHOOK: 'https://open.feishu.cn/open-apis/bot/v2/hook/805e99f4-6263-497b-99df-81e907e79954'
 };
 
 
@@ -69,6 +69,9 @@ await generator.create(mergedReport, {
 const { stats } = mergedReport;
 const { tests, passes, failures, duration } = stats;
 const passRate = ((passes / tests) * 100).toFixed(2);
+const restitle = mergedReport.results.flatMap(result => 
+  result.suites ? result.suites.map(suite => suite.title) : []
+).join('、');
 
 // 提取失败用例详情
 const failedTests = [];
@@ -95,8 +98,10 @@ const message = {
   content: {
     post: {
       zh_cn: {
-        title: `${failures > 0 ? '❌' : '✅'}美折水印测试报告汇总`,
+        title: `${failures > 0 ? '❌' : '✅'}美折测试报告汇总`,
         content: [
+          //添加title
+          [{tag: "text",text: `测试内容: ${restitle}`}],
           [{tag: "text",text: `总用例数: ${tests}`}],
           [{tag: "text",text: `通过数: ${passes}`}],
           [{tag: "text",text: `失败数: ${failures}`}],
@@ -105,7 +110,7 @@ const message = {
           [{tag: "text",text: `测试时间: ${new Date().toLocaleString()}`}],
           [{tag: "text",text: `报告路径: ${path.join(CONFIG.REPORT_DIR, 'mochawesome.html')}`}],
           // 添加查看截图路径
-          [{tag: "text",text: `截图路径: ${path.join('C:\Users\zhanglu\meizhe2025\cypress\screenshots')}`}],
+          [{tag: "text",text: `截图路径: ${path.join('C:/Users/zhanglu/meizhe2025/cypress/screenshots')}`}],
           // 添加失败用例详情
           ...(failures > 0 ? [
             [{tag: "text", text: "\n 失败用例详情:"}],
@@ -136,6 +141,6 @@ const message = {
   }
 }
 
+generateReport()
 // 直接导出函数
-generateReport();
 module.exports = generateReport;

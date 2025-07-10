@@ -7,7 +7,7 @@ describe("主要页面跳转落地加载结果", () => {
     
     });
 
-    it("1. 首页导航栏所有关键跳转", () => {
+    it("1. 首页顶部导航栏所有关键跳转", () => {
         // 导航栏跳转
         cy.contains('促销').should('be.visible').click();
         cy.wait(2000);
@@ -147,7 +147,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.get('div.BYLQkoJX.kfmTPc9a._1RoRMXu4.mzc-row-container').should('exist');
 
         // 截屏
-        cy.screenshot('满减/满包邮落地页');
+        cy.screenshot('满减满包邮落地页');
 
         // 点击第二件促销
         cy.contains('第二件促销').should('be.visible').click();
@@ -167,7 +167,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.get('div.BYLQkoJX.kfmTPc9a._1RoRMXu4.mzc-row-container').should('exist');
 
         // 截屏
-        cy.screenshot('全店折扣/减价落地页');
+        cy.screenshot('全店折扣减价落地页');
 
         // 点击 全店满减/包邮
         cy.contains('全店满减/包邮').should('be.visible').click();
@@ -177,7 +177,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.get('div.GYJpCAhE._3WEGmgu3.mzc-row-container.mzc-margin.mzc-margin-large').should('exist');
 
         // 截屏
-        cy.screenshot('全店满减/包邮落地页');
+        cy.screenshot('全店满减包邮落地页');
 
         // 点击 定时折上折
         cy.contains('定时折上折').should('be.visible').click();
@@ -401,7 +401,10 @@ describe("主要页面跳转落地加载结果", () => {
 
         //多选尺寸后 点击创建
         cy.get('div.GBtRKl8T.ant-flex.css-apn68.ant-flex-align-center.ant-flex-justify-center').eq(2).click();
+        cy.wait(2000);
+        // 然后再点击按钮
         cy.get('button.RoiJudZ3._10FPpG77._1O3lqufx._2NB3rG9u._1_W4UU-M.mzc-margin.mzc-margin-large-horz.mzc-margin-medium-vert').should('be.visible').click();
+        cy.wait(2000);
 
          //截图
          cy.screenshot('创建多尺寸水印页面')
@@ -445,6 +448,532 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
         //截图
         cy.screenshot('创建sku水印页面');
+
+    })
+
+    it("5. 短信主要页面加载情况", () => {
+        // 点击图标进入美折首页
+        cy.get('a.VU2j0npV').should('be.visible').click();
+        cy.wait(2000);
+
+        // 点击短信
+        cy.contains('短信').should('be.visible').click();
+        cy.wait(2000);
+
+        //截图
+        cy.screenshot('短信页面');
+
+        //点击空白位置
+        cy.get('div._1RoRMXu4.mzc-row-container.mzc-margin.mzc-margin-small').eq(2).click();
+        cy.wait(2000);
+
+        //点击 会员筛选
+        cy.contains('会员筛选').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div._2y-RzB5a.mzc-column-container').should('exist');
+        cy.contains('条件过滤').should('be.visible');
+
+        //截图
+        cy.screenshot('会员筛选页面');
+
+        //点击 订单筛选
+        cy.contains('订单筛选').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u.gZs7NM99.mzc-margin.V9S0CRjI.mzc-margin-large-horz.mzc-margin-medium-vert').should('exist');
+        cy.contains('条件过滤').should('be.visible');
+
+        //截图
+        cy.screenshot('订单筛选页面');
+
+        //点击 指定号码
+        cy.contains('指定号码').should('be.visible').click();
+        cy.wait(2000);  
+
+        //确认元素是否存在
+        cy.get('textarea.BMwJojif.mzc-always-show-scroller').should('exist');
+        cy.contains('条件过滤').should('be.visible');
+        //截图
+        cy.screenshot('指定号码页面');
+
+        //点击 客户分组
+        cy.contains('客户分组').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div.yAmH2XBX').should('exist');
+        cy.contains('RFM分组').should('be.visible');
+
+        //截图
+        cy.screenshot('客户分组页面');
+
+        //点击 旺旺侧边栏发送
+        cy.contains('旺旺侧边栏发送').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div.ZR3ok5VM').should('exist');
+        cy.contains('发送记录').should('be.visible');
+
+        //截图
+        cy.screenshot('旺旺侧边栏发送页面');
+
+        //点击 测试短信/记录
+        cy.contains('测试短信/记录').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('textarea.Mj7w7BbW.BMwJojif.mzc-always-show-scroller').should('exist');
+        cy.contains('短信测试').should('be.visible');
+
+        //截图
+        cy.screenshot('测试短信/记录页面');
+
+        //点击 群发记录/效果
+        cy.contains('群发记录/效果').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div.J3ncRjSm').should('exist');
+        cy.contains('查看效果').should('be.visible');
+
+        //点击订单关怀
+        cy.contains('订单关怀').should('be.visible').click();
+        //点击 下单关怀
+        cy.contains('下单关怀').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div._1RoRMXu4._37POTSUj.mzc-row-container.mzc-margin.mzc-margin-small').should('exist');
+        cy.contains('按宝贝筛选').should('be.visible');
+
+        //点击 订单催付
+        cy.contains('订单催付').should('be.visible').click();
+
+        //确认元素是否存在
+        cy.get('div.mz-form-horizontal.mz-sms-create-form-new').should('exist');
+        cy.contains('按宝贝筛选').should('be.visible');
+
+        //截图
+        cy.screenshot('订单催付页面');
+
+        //点击 预售催付
+        cy.contains('预售催付').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('选择预售宝贝').should('be.visible');
+        //截图
+        cy.screenshot('预售催付页面');
+
+        // 点击 付款关怀
+        cy.contains('付款关怀').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('付款关怀页面');
+
+        //点击 发货提醒
+        cy.contains('发货提醒').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('发货提醒页面');
+
+
+        //点击 抵达同城
+        cy.contains('抵达同城').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('抵达同城页面');
+
+        //点击 派送提醒
+        cy.contains('派送提醒').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('配送提醒页面');
+
+        //点击 签收提醒
+        cy.contains('签收提醒').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('签收提醒页面');
+
+        //点击 确认收货提醒
+        cy.contains('确认收货提醒').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('确认收货提醒页面');
+
+        //点击 回款关怀
+        cy.contains('回款关怀').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('回款关怀页面');
+
+        //点击 退款关怀
+        cy.contains('退款关怀').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('退款关怀页面');
+
+        //点击 未评价提醒
+        cy.contains('未评价提醒').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('未评价提醒页面');
+
+        //点击 好评感谢
+        cy.contains('好评感谢').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('好评感谢页面');
+
+        //点击 中差评安抚
+        cy.contains('中差评安抚').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('按宝贝筛选').should('be.visible');
+        //截图
+        cy.screenshot('中差评安抚页面');
+
+    })
+
+    it("6. 互动主要页面加载情况", () => {
+
+        cy.get('a.VU2j0npV').should('be.visible').click();
+        cy.wait(2000);
+
+        // 点击互动营销
+        cy.contains('互动营销').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div.NhCDndEf').should('exist');
+        cy.contains('店铺推广活动').should('be.visible');
+
+        //截图
+        cy.screenshot('互动营销页面');
+
+        //点击 关注有礼
+        cy.contains('关注有礼').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div.JGLBB463').should('exist');
+        cy.contains('未结束').should('be.visible');
+
+        //截图
+        cy.screenshot('关注有礼页面');
+
+        //点击 关注有礼（多奖品）
+        cy.contains('关注有礼（多奖品）').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+        cy.contains('亲，您还没有关注有礼活动哦~').should('be.visible');
+
+        //截图
+        cy.screenshot('关注有礼（多奖品）页面');
+
+        // 点击 幸运抽奖
+        cy.contains('幸运抽奖').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+        cy.contains('亲，您还没有幸运抽奖活动哦~').should('be.visible');
+
+        //截图
+        cy.screenshot('幸运抽奖页面');
+
+        // 点击 评价有礼
+        cy.contains('评价有礼').should('be.visible').click();
+        cy.wait(2000);
+        
+        //确认元素是否存在
+        cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+        cy.contains('亲，您还没有评价有礼活动哦~').should('be.visible');
+
+        //截图
+        cy.screenshot('评价有礼页面');
+
+        // 点击 幸运锦鲤
+        cy.contains('幸运锦鲤').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div.gkv1t706._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
+        
+        //截图
+        cy.screenshot('幸运锦鲤页面');
+
+        // 点击 扭蛋机
+        cy.contains('扭蛋机').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+        cy.contains('亲，您还没有扭蛋机活动哦~').should('be.visible');
+
+        //截图
+        cy.screenshot('扭蛋机页面');
+
+        // 点击 疯狂老虎机  
+        cy.contains('疯狂老虎机').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.get('div.jBPeuJLG._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
+       
+        //截图
+        cy.screenshot('疯狂老虎机页面');
+
+        // 点击 翻牌赢好礼
+        cy.contains('翻牌赢好礼').should('be.visible').click();
+        cy.wait(2000);
+
+         //确认元素是否存在
+         cy.get('div.enjQyHez._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
+       
+         //截图
+         cy.screenshot('疯狂老虎机页面');
+
+         //点击 拉新有礼
+         cy.contains('拉新有礼').should('be.visible').click();
+         cy.wait(2000);
+
+         //确认元素是否存在
+         cy.get('div.j4BWviGu._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
+         //截图
+         cy.screenshot('拉新有礼页面');
+
+         //点击 邀请关注有礼
+         cy.contains('邀请关注有礼').should('be.visible').click();
+         cy.wait(2000);
+
+         //确认元素是否存在
+         cy.get('div.O_zSH60t._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
+         //截图
+         cy.screenshot('邀请关注有礼页面');
+
+         //点击 天天拼团
+         cy.contains('天天拼团').should('be.visible').click();
+         cy.wait(2000);
+
+         //确认元素是否存在
+         cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+         cy.contains('亲，您还没有天天拼团活动哦~').should('be.visible');
+
+         //截图
+         cy.screenshot('天天拼团页面');
+
+         //点击 疯狂砍价
+         cy.contains('疯狂砍价').should('be.visible').click();
+         cy.wait(2000);
+
+         //确认元素是否存在
+         cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+         
+         //截图
+         cy.screenshot('疯狂砍价页面');
+
+         //点击 收藏/加购享优惠
+         cy.contains('收藏/加购享优惠').should('be.visible').click();
+         cy.wait(2000);
+
+         //确认元素是否存在
+         cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+         cy.contains('亲，您还没有收藏/加购享优惠的活动哦~').should('be.visible');
+
+         //截图
+         cy.screenshot('收藏加购享优惠页面');
+
+         //点击 前N件优惠
+         cy.contains('前N件优惠').should('be.visible').click();
+         cy.wait(2000);
+
+         //确认元素是否存在
+         cy.get('div.MjhDGzG6._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
+         //截图
+         cy.screenshot('前N件优惠页面');
+
+        
+    })
+
+    it("7. 涨粉引流主要页面加载情况", () => {
+        
+        cy.get('a.VU2j0npV').should('be.visible').click();
+        cy.wait(2000);
+
+        // 点击涨粉引流
+        cy.contains('涨粉/引流').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('活动管理').should('be.visible');
+        //截图
+        cy.screenshot('涨粉引流页面');
+
+        //点击 活动管理
+        cy.contains('活动管理').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('涨粉').should('be.visible');
+        //点击 商品浏览
+        cy.get('div._1czTjgIL').should('be.visible').eq(1).click();
+        cy.wait(2000);
+        //点击 店铺首页浏览tab
+        cy.get('div._1czTjgIL').should('be.visible').eq(2).click();
+        cy.wait(2000);
+        //点击 直播间浏览tab
+        cy.get('div._1czTjgIL').should('be.visible').eq(3).click();
+        cy.wait(2000);
+        //截图  
+        cy.screenshot('活动管理浏览页面');
+        
+        //点击 店铺涨粉
+        cy.get('a.-A9YxNiT._3vxDsUwB').should('be.visible').eq(0).click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('任务类型').should('be.visible');
+        //截图
+        cy.screenshot('店铺涨粉页面');      
+
+        //点击 侧边商品浏览 
+        cy.get('a.-A9YxNiT._3vxDsUwB').should('be.visible').eq(1).click();
+        cy.wait(2000);
+        //确认元素是否存在
+        cy.contains('投放服务类型').should('be.visible');
+        //截图
+        cy.screenshot('侧边商品浏览页面');
+
+        //点击 店铺首页浏览
+        cy.get('a.-A9YxNiT._3vxDsUwB').should('be.visible').eq(2).click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('无定向条件').should('be.visible');
+
+        //点击 直播间浏览
+        cy.get('a.-A9YxNiT._3vxDsUwB').should('be.visible').eq(3).click();
+        cy.wait(2000);
+
+         //确认元素是否存在
+         cy.contains('下一步 设置活动信息').should('be.visible');
+
+        //截图
+        cy.screenshot('直播间浏览页面');
+
+        //点击涨粉托管包
+        cy.contains('涨粉托管包').should('be.visible').click();
+        cy.wait(2000);  
+        //确认元素是否存在
+        cy.contains('每天400粉丝，持续5天').should('be.visible');
+        cy.contains('提示').should('be.visible');
+        //截图
+        cy.screenshot('涨粉托管包页面');
+
+        //点击 会员拉新
+        cy.contains('会员拉新').should('be.visible').click();
+        cy.wait(2000);
+        //截图
+        cy.screenshot('会员拉新页面');
+
+    })
+
+    it("8. crm主要页面加载情况", () => {
+
+        // 点击crm
+        cy.contains('客户管理').should('be.visible').click();
+        cy.wait(2000);
+
+        //点击订单分组
+        cy.contains('订单分组').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('全店客户').should('be.visible');
+        cy.contains('专属折扣').should('be.visible');
+
+        //截图
+        cy.screenshot('订单分组页面');
+
+        //点击 手动分组
+        cy.contains('手动分组').should('be.visible').click();
+        cy.wait(2000);
+
+        //确认元素是否存在
+        cy.contains('最早订单数据').should('be.visible');
+        cy.contains('创建分组').should('be.visible');
+
+        //截图
+        cy.screenshot('手动分组页面');
+
+        //点击 RFM分组
+        cy.contains('RFM分组').should('be.visible').click();
+        cy.wait(2000);
+        //确认元素是否存在
+        cy.contains('分组客户信息').should('be.visible');
+
+        //截图
+        cy.screenshot('RFM分组页面');
+        //点击 创建分组
+        cy.contains('创建分组').should('be.visible').click();
+        cy.wait(2000);
+        //确认元素是否存在
+        cy.contains('分组类型').should('be.visible');
+        cy.contains('分组名称').should('be.visible');
+        cy.contains('预测分组人数').should('be.visible');
+        cy.contains('完成创建').should('be.visible');
+        //截图
+        cy.screenshot('创建分组页面');
+
+        //点击 客户列表
+        cy.contains('客户列表').should('be.visible').click();
+        cy.wait(2000);
+        //确认元素是否存在
+        cy.contains('客户名称').should('be.visible');
+        cy.contains('购买').should('be.visible');
+
+        //截图
+        cy.screenshot('客户列表页面');
+    
 
     })
 

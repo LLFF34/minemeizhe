@@ -1,6 +1,6 @@
 const { defineConfig } = require('cypress');
 const fs = require('fs');
-const path = require('path');
+
 
 
 module.exports = defineConfig({
@@ -30,9 +30,19 @@ module.exports = defineConfig({
          // 清理旧的测试报告
         if (fs.existsSync('C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report')) {
         fs.rmSync('C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report', { recursive: true });
+
+        // 清理mochawesome-report目录
+        console.log('开始前清理screenshots目录'); 
+          
+        if (fs.existsSync('C:\\Users\\zhanglu\\meizhe2025\\cypress\\screenshots')) {
+        fs.rmSync('C:\\Users\\zhanglu\\meizhe2025\\cypress\\screenshots', { recursive: true });
+        }
+
       }
     
       })
+
+   
 
       on('before:browser:launch', (browser, launchOptions) => {
         if (browser.name === 'chrome') {

@@ -8,13 +8,12 @@ export const copyactivity= () => {
 
     
 
-     // 处理"多尺寸水印上线"弹窗
-     cy.closeWatermarkAlert();
 
   //点击新功能引导，我知道了
   cy.contains('我知道了').should('be.visible').click();
-
     
+     // 处理"多尺寸水印上线"弹窗
+     cy.closeWatermarkAlert();
 
     //点击更多按钮 
     cy.contains('更多').should('be.visible').click();
