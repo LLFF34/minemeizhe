@@ -68,20 +68,18 @@ export const xycjcreate = ()  =>  {
     cy.wait(2000);
 
     // 选择勾选框 
-    cy.contains('直接赠送').should('be.visible').eq(0).check();
+    cy.contains('直接赠送').should('be.visible').click();
+    cy.contains('关注店铺赠送').should('be.visible').eq(0).click();
 
+    // 点击下一步发布活动
+    cy.contains('下一步 发布活动').should('be.visible').click();    
     
-    
+    //截图
+    cy.screenshot('幸运抽奖活动详情');
 
 
 
-
-
-
-
-
-
-    cy.get('input.Ns1bnhKQ ').should('be.visible').eq(0).clear().type('测试勿拍不发货');
+   
 
 
 

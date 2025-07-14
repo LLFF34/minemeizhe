@@ -140,7 +140,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.screenshot('循环折扣落地页');
 
         // 点击 满减/满包邮
-        cy.contains('满减/满包邮').should('be.visible').click();
+        cy.contains('满减/包邮').should('be.visible').click();
         cy.wait(2000);
 
         // 确认元素是否存在
@@ -530,7 +530,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.contains('短信测试').should('be.visible');
 
         //截图
-        cy.screenshot('测试短信/记录页面');
+        cy.screenshot('测试短信记录页面');
 
         //点击 群发记录/效果
         cy.contains('群发记录/效果').should('be.visible').click();
@@ -715,7 +715,6 @@ describe("主要页面跳转落地加载结果", () => {
 
         //确认元素是否存在
         cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
-        cy.contains('亲，您还没有幸运抽奖活动哦~').should('be.visible');
 
         //截图
         cy.screenshot('幸运抽奖页面');
