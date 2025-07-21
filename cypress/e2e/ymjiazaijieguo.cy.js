@@ -190,14 +190,14 @@ describe("主要页面跳转落地加载结果", () => {
         cy.screenshot('定时折上折落地页');
 
         // 点击 折扣 2024
-        cy.contains('折扣 2024').should('be.visible').click();
+        cy.contains('折扣2024').should('be.visible').click();
         cy.wait(2000);
 
         // 确认元素是否存在
         cy.get('div.Go_jlKKJ._2y-RzB5a.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
 
         // 截屏
-        cy.screenshot('折扣 2024落地页');
+        cy.screenshot('折扣2024落地页');
 
         // 点击 为结束活动
         cy.contains('未结束活动').should('be.visible').click();
@@ -216,8 +216,8 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         // 确认元素是否存在
-        cy.get('div#main-content.legacy-content.m2-container.mz-main-wrapper').should('exist');
         cy.contains('永久删除').should('be.visible');
+        cy.contains('结束超过两年的活动会被系统清理，无法重开').should('be.visible');
 
         // 截屏
         cy.screenshot('已结束活动落地页');
