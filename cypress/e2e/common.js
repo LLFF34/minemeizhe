@@ -1,7 +1,8 @@
 
 export function setupTest() {
   // 通过设置 cookie 来模拟已登录状态
-  cy.setCookie("session", "369bc910-6526-4177-93b6-f8f334c9f809");
+  cy.setCookie("session", 
+               "d63264bd-7194-4bbd-84e1-605dd7453e93");
   
   // 访问美折网站首页
   cy.visit("https://meizhe.meideng.net/home");
