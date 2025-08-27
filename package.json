@@ -37,11 +37,12 @@
     "vconsole": "^3.15.1"
   },
   "scripts": {
-    "cy:run": "cypress run --spec cypress/e2e/4-act/act-suite.cy.js ",
+    "cy:run": "cypress run --spec cypress/e2e/ymjiazaijieguo.cy.js ",
     "report:clean": "rimraf mochawesome-report",
     "report:generate": "node ./utils/generate-feishu-report.js",
     "test": "npm run report:clean && npm run cy:run ",
-    "testsy": "npm run report:clean && npx cypress run --spec cypress/e2e/ymjiazaijieguo.cy.js ",
+    "testmz": "npm run report:clean && npx cypress run --spec cypress/e2e/ymjiazaijieguo.cy.js ",
+    "testsy": "npm run report:clean && npx cypress run --spec cypress/e2e/4-act/act-suite.cy.js ",
     "pretest": "rimraf mochawesome-report"
   }
 }

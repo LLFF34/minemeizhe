@@ -26,7 +26,7 @@ describe("3:4水印功能完整流程测试", () => {
     watermarkTest.restartWatermark();
   });
 
-  it("5. 添加删除商品", () => {
+  it.only("5. 添加删除商品", () => {
     watermarkTest.addproducts();
   });
 

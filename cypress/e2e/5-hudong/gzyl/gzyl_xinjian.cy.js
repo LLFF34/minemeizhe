@@ -38,6 +38,9 @@ export const gzylcreate = ()  =>  {
     //点击添加
     cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').should('be.visible').click();
 
+    //修改时间点击7天
+    //cy.contains('帮我修改').should('be.visible').click();
+
     //点击下一步发布活动
     cy.contains('下一步 发布活动').should('be.visible').click();
 
