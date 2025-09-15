@@ -39,13 +39,19 @@ meizhe2025/
 yarn install
 ```
 
-## 3. 填入美折账号session
+## 3. 完成登录
 
-找到文件cypress文件夹下的common.js  ，更新session
-
-```JavaScript
-  cy.setCookie("session", "b8c048b4-1d60-41cf-9687-e4529513ecc4"); //要修改这里的session 因为会过期
-```
+1. 保持 session_id 不变登录
+    1. 获取登录链接: `bash ./bin/run.sh get_code`
+    2. 设置 code 变量: `code=eq0Ykzq2GYzBjsxfHAIIdHPl3347192`
+    3. 按指定 session_id 进行登录: `code=${code} bash ./bin/run.sh login`
+2. 或者直接修改 session_id 登录，修改 `cypress.config.js#7` 中的 `SESSION_ID` 为登录后的 session_id
+3. 运行测试
+   1. 线上环境: 直接运行 `npx cypress open` 或者 `bash ./bin/run.sh cypress open`
+   2. 测试环境: `TEST_HOST_PORT=xxx ENV=development bash ./bin/run.sh cypress open`
+      1. `TEST_HOST_PORT` 为测试环境域名，支持内外网
+      2. `test5:8730` 内网配置，如 `TEST_HOST_PORT=10.23.0.7:8853`
+      3. `HTTP_PROXYtest5:8730` 外网配置，如 `TEST_HOST_PORT=test5.goodtp.com:8730`
 
 ## 4. 执行命令
 

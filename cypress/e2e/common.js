@@ -1,7 +1,8 @@
 export function setCustomCookies() {
   // 通过设置 cookie 来模拟已登录状态
-  cy.setCookie("session",
-               "d9d97855-bcaf-4584-8e6c-a1826d8e9ac6");
+  const session_id = Cypress.env("session_id");
+  cy.setCookie("session", session_id); // 线上
+  cy.setCookie("super_id", session_id); // 本地、测试环境
 }
 
 

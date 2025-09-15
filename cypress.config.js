@@ -1,9 +1,16 @@
 const { defineConfig } = require('cypress');
 const fs = require('fs');
+const path = require('path');
+const reportPath = path.join(__dirname, 'mochawesome-report');
+const screenshotsPath = path.join(__dirname, 'cypress/screenshots');
 
-
+const session_id = process.env.SESSION_ID || 'd9d97855-bcaf-4584-8e6c-a1826d8e9ac6';
+console.log("cypress config session_id:", session_id);
 
 module.exports = defineConfig({
+  env: {
+    session_id: session_id,
+  },
   e2e: {
     baseUrl: 'https://meizhe.meideng.net',
     specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
@@ -27,19 +34,17 @@ module.exports = defineConfig({
         console.log('开始前清理mochawesome-report目录');
         //const reportPath = path.join(__dirname, 'mochawesome-report');
 
-         // 清理旧的测试报告
-        if (fs.existsSync('C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report')) {
-        fs.rmSync('C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report', { recursive: true });
+        // 清理旧的测试报告
+        if (fs.existsSync(reportPath)) {
+          fs.rmSync(reportPath, { recursive: true });
 
-        // 清理mochawesome-report目录
-        console.log('开始前清理screenshots目录'); 
-          
-        if (fs.existsSync('C:\\Users\\zhanglu\\meizhe2025\\cypress\\screenshots')) {
-        fs.rmSync('C:\\Users\\zhanglu\\meizhe2025\\cypress\\screenshots', { recursive: true });
+          // 清理mochawesome-report目录
+          console.log('开始前清理screenshots目录');
+
+          if (fs.existsSync(screenshotsPath)) {
+            fs.rmSync(screenshotsPath, { recursive: true });
+          }
         }
-
-      }
-    
       })
 
    

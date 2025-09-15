@@ -4,13 +4,15 @@ const { glob } = require('glob');
 const generator = require('mochawesome-report-generator');
 const fs = require('fs');
 const path = require('path');
+const projectPath = path.dirname(__dirname);
+const FEISHU_TOKEN = process.env.FEISHU_TOKEN || '805e99f4-6263-497b-99df-81e907e79954';
 
 
 // ================= 配置常量 =================
 const CONFIG = {
-  REPORT_DIR: 'C:\\Users\\zhanglu\\meizhe2025\\mochawesome-report',
+  REPORT_DIR: path.join(projectPath, 'mochawesome-report'),
   REPORT_PATTERN: 'mochawesome.json',
-  FEISHU_WEBHOOK: 'https://open.feishu.cn/open-apis/bot/v2/hook/805e99f4-6263-497b-99df-81e907e79954'
+  FEISHU_WEBHOOK: `https://open.feishu.cn/open-apis/bot/v2/hook/${FEISHU_TOKEN}`
 };
 
 

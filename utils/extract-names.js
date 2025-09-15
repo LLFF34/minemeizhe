@@ -34,7 +34,7 @@ function extractNames(filePath) {
 }
 
 // 目标文件路径（ceshi。js）
-const targetFilePath = 'c:\\Users\\zhanglu\\meizhe2025\\cypress\\e2e\\ceshi.js';
+const targetFilePath = path.join(path.dirname(__dirname), 'cypress', 'e2e', 'ceshi.js');
 
 // 执行提取并输出结果
 const names = extractNames(targetFilePath);

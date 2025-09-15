@@ -34,7 +34,7 @@ function extractProductIds(filePath) {
 }
 
 // 使用绝对路径定位目标文件（已修改为绝对路径）
-const targetFilePath = 'c:\\Users\\zhanglu\\meizhe2025\\cypress\\e2e\\ceshi.js';
+const targetFilePath = path.join(path.dirname(__dirname), 'cypress', 'e2e', 'ceshi.js');
 
 // 执行提取并输出结果
 const ids = extractProductIds(targetFilePath);
