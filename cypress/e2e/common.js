@@ -1,9 +1,13 @@
+export function setCustomCookies() {
+  // 通过设置 cookie 来模拟已登录状态
+  cy.setCookie("session",
+               "d9d97855-bcaf-4584-8e6c-a1826d8e9ac6");
+}
+
 
 export function setupTest() {
-  // 通过设置 cookie 来模拟已登录状态
-  cy.setCookie("session", 
-               "3b19f944-7886-4ab6-aed0-2d3af4417f33");
-  
+  setCustomCookies();
+
   // 访问美折网站首页
   cy.visit("https://meizhe.meideng.net/home");
   cy.wait(3000);

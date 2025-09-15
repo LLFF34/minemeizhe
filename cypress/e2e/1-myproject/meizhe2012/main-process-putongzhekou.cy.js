@@ -1,9 +1,12 @@
+import { setCustomCookies } from '../../common';
+
+
 describe('普通折扣主流程', () =>{
     beforeEach(() =>{
         //设置视窗大小
         cy.viewport(1280,1280);
         //通过设置cookie来模拟登录，需要每次手动更新
-        cy.setCookie('session',Cypress.env('session'));
+        setCustomCookies();
         //访问美折首页
         //cy.visit('https://meizhe.meideng.net/home');
         //禁用谷歌分析追踪功能
