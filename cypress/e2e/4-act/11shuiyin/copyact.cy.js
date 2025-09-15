@@ -21,8 +21,8 @@ export const copyactivity= () => {
     //点击复制活动
     cy.contains('复制任务(含多尺寸)').should('be.visible').click();
 
-    //点击1:1主图水印
-    cy.contains('1:1主图水印').should('be.visible').click();
+    //复制任务弹窗选择
+    cy.contains('创建水印活动').should('be.visible').click();
 
     // 检查是否成功进入编辑器页面
     cy.url().should('include', 'shuiyin-new/create').wait(2000);

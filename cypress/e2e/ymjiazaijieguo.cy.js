@@ -548,7 +548,7 @@ describe("主要页面跳转落地加载结果", () => {
 
         //确认元素是否存在
         cy.get('div._1RoRMXu4._37POTSUj.mzc-row-container.mzc-margin.mzc-margin-small').should('exist');
-        cy.contains('按宝贝筛选').should('be.visible');
+        cy.contains('发送时机').should('be.visible');
 
         //点击 订单催付
         cy.contains('订单催付').should('be.visible').click();
