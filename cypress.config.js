@@ -5,6 +5,9 @@ const fs = require('fs');
 
 module.exports = defineConfig({
   e2e: {
+    env:{
+      session:"f4735d0a-ec02-4013-8b2b-07ec5f033353",
+    },
     baseUrl: 'https://meizhe.meideng.net',
     specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
     viewportWidth: 1440,
