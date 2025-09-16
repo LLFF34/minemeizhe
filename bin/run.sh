@@ -2,8 +2,12 @@
 
 ETVAL=0
 
-ENV=${ENV:-"development"}
+ENV=${ENV:-"production"}
 CODE_URL="https://oauth.taobao.com/authorize?force_auth=false&from_site=plugins&response_type=code&client_id=12265875&state=mz_cypress_test&view=web&redirect_uri=http://meizhe.meideng.net/xxxxx?fmt=json"
+IS_PROD=true
+if [[ ${ENV} == "development" ]]; then
+    IS_PROD=false
+fi
 
 function load_env() {
     env_file="./bin/.env.production.sh"
@@ -38,9 +42,12 @@ function exec_get_code() {
 
 function exec_login() {
     echo "code: ${code}, SESSION_ID: ${SESSION_ID}, http_proxy: ${http_proxy}"
-
-    curl -i -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "http://meizhe.meideng.net/user/cb?fmt=json&redirect_uri=http%3A%2F%2Fmeizhe.meideng.net%2Fxxxxx%3Ffmt%3Djson&code=${code}"
-    curl -i -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "http://meizhe.meideng.net/user/basic-info?fmt=json"
+    schema="http"
+    if [[ ${IS_PROD} == "true" ]]; then
+        schema="https"
+    fi
+    curl -i -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?fmt=json&redirect_uri=http%3A%2F%2Fmeizhe.meideng.net%2Fxxxxx%3Ffmt%3Djson&code=${code}"
+    curl -i -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/basic-info?fmt=json"
 }
 
 function cypress() {
