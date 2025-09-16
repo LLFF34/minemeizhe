@@ -47,11 +47,14 @@ meizhe2025/
 git clone https://git.meideng.net/zhanglu/Meizhetest
 
 # 安装依赖
-npm instal   # 或 
-yarn install
+npm install         # 或 yarn install
 
 npm install cypress-real-events --save-dev
 
+
+```bash
+yarn install
+```
 
 ## 3. 完成登录
 
