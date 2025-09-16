@@ -1,7 +1,9 @@
+import { setCustomCookies } from '../../common';
+
 describe('全店满减/包邮主流程',()=>{
     beforeEach(()=>{
         cy.viewport(1280,1280);
-        cy.setCookie('session',Cypress.env('session'));
+        setCustomCookies();
         cy.window().then((win) =>{
             win.ga = () =>{};
         });

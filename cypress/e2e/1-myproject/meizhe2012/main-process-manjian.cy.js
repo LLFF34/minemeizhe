@@ -1,3 +1,6 @@
+import { setCustomCookies } from '../../common';
+
+
 Cypress.on('uncaught:exception', (err, runnable) => {
     console.error('未捕获的异常:', err);
     // 返回 false 可以阻止 Cypress 因为未捕获的异常而失败
@@ -7,7 +10,7 @@ Cypress.on('uncaught:exception', (err, runnable) => {
 describe('满减/满包邮活动主流程',()=>{
     beforeEach(()=>{
         cy.viewport(1280,1280);
-        cy.setCookie('session',Cypress.env('session'));
+        setCustomCookies();
         cy.window().then((win) =>{
             win.ga = () =>{};
         });
