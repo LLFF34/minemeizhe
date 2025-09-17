@@ -1,6 +1,6 @@
 项目git：https://git.meideng.net/zhanglu/Meizhetest
 环境准备：node.js    git
-1. 项目结构
+
 # 美折自动化测试
 
 ## 0. 原始文档
