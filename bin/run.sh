@@ -1,17 +1,42 @@
 #!/bin/bash
 
-ETVAL=0
+DEVELOPMENT="development"
+PRODUCTION="production"
 
-ENV=${ENV:-"production"}
+NODE_ENV=${NODE_ENV:-$PRODUCTION}
 CODE_URL="https://oauth.taobao.com/authorize?force_auth=false&from_site=plugins&response_type=code&client_id=12265875&state=mz_cypress_test&view=web&redirect_uri=http://meizhe.meideng.net/xxxxx?fmt=json"
 IS_PROD=true
-if [[ ${ENV} == "development" ]]; then
+if [[ ${NODE_ENV} == ${DEVELOPMENT} ]]; then
     IS_PROD=false
 fi
 
+function print_success() {
+    echo -e "\033[32m$1\033[0m"
+}
+
+function print_error() {
+    echo -e "\033[31m$1\033[0m"
+}
+
+function print_warning() {
+    echo -e "\033[33m$1\033[0m"
+}
+
+function print_text() {
+    echo -e "$1"
+}
+
+function print_sub_text() {
+    echo -e "\t$1"
+}
+
+function print_empty_line() {
+    echo -e "\n\n"
+}
+
 function load_env() {
     env_file="./bin/.env.production.sh"
-    if [[ ${ENV} == "development" ]]; then
+    if [[ ${IS_PROD} != "true" ]]; then
         env_file="./bin/.env.development.sh"
     fi
     if [[ ! -f ${env_file} ]]; then
@@ -20,56 +45,152 @@ function load_env() {
     fi
     # source <(cat ${env_file})
     source ${env_file}
-}
 
-function print_error() {
-    echo -e "\033[31m$1\033[0m"
+
+    print_success "NODE_ENV: ${NODE_ENV}, IS_PROD: ${IS_PROD}, SESSION_ID: ${SESSION_ID}, HTTP_PROXY: ${HTTP_PROXY}"
 }
 
 function print_help() {
-    echo "Usage: bash $0 { -h | --help | cypress | get_code | login | promotion | shuiyin | wireless | report }"
-    echo "e.g: $0 cypress"
-    echo "e.g: ENV=development $0 cypress"
+    print_success "Usage: bash $0 { -h | --help | <comand> [args...] }"
+    print_text "0. 支持的环境变量如下:"
+    print_sub_text "1. NODE_ENV , 默认 production"
+    print_sub_text "2. TEST_HOST_PORT, 线上环境无效，默认 test5:8730 内网环境"
+    print_sub_text "3. SESSION_ID , 线上、测试环境默认值不同"
+    print_sub_text "4. FEISHU_TOKEN , 线上、测试环境默认值不同"
+    print_text "1. 获取登录授权码链接:"
+    print_sub_text "bash $0 get_code"
+    print_warning "测试环境访问如下函数需要先设置 export NODE_ENV=development"
+    print_warning "线上环境则不用"
+    print_text "2. 打开可视化界面:"
+    print_sub_text "bash $0 cypress open"
+    print_text "3. 命令行运行页面加载结果测试:"
+    print_sub_text "bash $0 cypress run"
+    print_text "4. 通过code登录:"
+    print_sub_text "code=fCjg6qbcPVRNR0XUQVT1QQvw1187921 bash $0 login"
+    print_text "5. 通过token登录，无法对W2授权续期:"
+    print_sub_text "ACCESS_TOKEN=50000200c38rxiyuWOvDB6Gyhhyhyof7dgpdqzWDIkNm3hyXCn1cb87f18SrsJScv USER_NICK=杭州美登科技 bash $0 login_by_token"
+    print_text "6. 执行全页面加载情况:"
+    print_sub_text "bash $0 page"
+    print_text "7. 执行报告推送到飞书:"
+    print_sub_text "bash $0 report"
+    print_text "8. 执行满减模块:"
+    print_sub_text "bash $0 promotion_mj"
+    print_text "9. 执行折扣模块:"
+    print_sub_text "bash $0 promotion_zk"
+    print_text "10. 执行素材测试套件:"
+    print_sub_text "bash $0 shuiyin"
+    print_text "11. 执行关注有礼:"
+    print_sub_text "bash $0 wireless_gzyl"
+    print_text "12. 执行幸运抽奖:"
+    print_sub_text "bash $0 wireless_xycj"
 }
 
 function exec_get_code() {
-    echo "请在浏览器中打开以下链接，登录后复制地址栏中的 code 信息"
-    echo "${CODE_URL}"
+    print_text "请在浏览器中打开以下链接，登录后复制地址栏中的 code 信息"
+    print_success "${CODE_URL}"
 
-    echo "复制 code 后，执行如下命令"
-    echo "code=xxx bash $0 login"
+    print_text "复制 code 后，执行如下命令"
+    print_sub_text "code=xxx bash $0 login"
 }
 
 function exec_login() {
-    echo "code: ${code}, SESSION_ID: ${SESSION_ID}, http_proxy: ${http_proxy}"
     schema="http"
     if [[ ${IS_PROD} == "true" ]]; then
         schema="https"
     fi
-    curl -i -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?fmt=json&redirect_uri=http%3A%2F%2Fmeizhe.meideng.net%2Fxxxxx%3Ffmt%3Djson&code=${code}"
-    curl -i -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/basic-info?fmt=json"
+
+    print_success "执行登录操作"
+    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?fmt=json&redirect_uri=http%3A%2F%2Fmeizhe.meideng.net%2Fxxxxx%3Ffmt%3Djson&code=${code}"
+    print_empty_line
+
+    print_success "执行获取用户信息操作"
+    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/basic-info?fmt=json" | jq
+    print_empty_line
+}
+
+function exec_login_by_token() {
+    if [ $# -gt 2 ]; then
+        print_error "参数错误，请输入正确的参数"
+        print_warning "bash $0 login_by_token <nick> <token>"
+        exit 1
+    fi
+    print_success "解析用户信息"
+    local nick="";
+    if [ $# -gt 0 ]; then
+        nick="$1"; shift
+    fi
+    local token="";
+    if [ $# -gt 0 ]; then
+        token="$1"; shift
+    else
+        case "${nick}" in
+            taovip)
+                token="6200614909dc07f84d17e9ZZ3481dba11b9eac57c0615082201258573803"
+                ;;
+            huangjiandong1101)
+                token="62022167223fdbcc5266f0dcegd3b0c4455dde5fc4a60201131344432"
+                ;;
+            杭州美登科技)
+                token="6200c1216ed73a01685ace58ef74a098683183b2d036bbd2829330402"
+                ;;
+            *)
+                nick="寒茜璐"
+                token="6200316560edccedf647f035ZZ81bc34d5ec97906c700ed670299621"
+                ;;
+        esac
+    fi
+
+    schema="http"
+    if [[ ${IS_PROD} == "true" ]]; then
+        schema="https"
+    fi
+
+    print_success "用户: ${nick}, Token: ${token}, 执行登录操作"
+    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?access_token=${token}&user_nick=${nick}&form=a&fmt=json" | jq
+    print_empty_line
+
+    print_success "执行获取用户信息操作"
+    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/basic-info?fmt=json" | jq
+    print_empty_line
 }
 
 function cypress() {
     npx cypress $*
 }
 
-function exec_promotion() {
-    echo "促销模块"
-    cypress run --spec cypress/e2e/1-myproject/meizhe2012/
+function cypress_run_spec() {
+    cypress run --spec $*
 }
 
+function exec_page() {
+    print_success "执行全页面加载情况"
+    cypress_run_spec cypress/e2e/ymjiazaijieguo.cy.js
+}
+
+function exec_promotion_mj() {
+    print_success "执行满减模块"
+    cypress_run_spec cypress/e2e/1-myproject/meizhe2012/main-process-manjian.cy.js
+}
+
+function exec_promotion_zk() {
+    print_success "执行折扣模块"
+    cypress_run_spec cypress/e2e/1-myproject/meizhe2012/main-process-putongzhekou.cy.js
+}
 
 function exec_shuiyin() {
-    echo "水印模块"
-    cypress run --spec cypress/e2e/4-act/act-suite.cy.js
+    print_success "执行素材测试套件"
+    cypress_run_spec cypress/e2e/4-act/act-suite.cy.js
 }
 
 
-function exec_wireless() {
-    echo "无线互动模块"
-    cypress run --spec cypress/e2e/5-hudong/gzyl.cy.js
-    cypress run --spec cypress/e2e/5-hudong/xycj.cy.js
+function exec_wireless_gzyl() {
+    print_success "执行关注有礼"
+    cypress_run_spec cypress/e2e/5-hudong/gzyl.cy.js
+}
+
+function exec_wireless_xycj() {
+    print_success "执行幸运抽奖"
+    cypress_run_spec cypress/e2e/5-hudong/xycj.cy.js
 }
 
 function exec_report {
@@ -89,21 +210,26 @@ function main() {
             load_env
             cypress "$@"
             ;;
-        get_code|login|report|promotion|shuiyin|wireless)
+        get_code)
+            exec_"${cmd}" "$@"
+            ;;
+        login|login_by_token)
+            load_env
+            exec_"${cmd}" "$@"
+            ;;
+        report|page|promotion_mj|promotion_zk|shuiyin|wireless_gzyl|wireless_xycj)
             load_env
             exec_"${cmd}" "$@"
             ;;
         -h | --help)
             print_help
-            ETVAL=1
             ;;
         *) # 匹配都失败执行
             print_help
-            ETVAL=1
             ;;
     esac
 
-    exit ${ETVAL}
+    exit 0
 }
 
 main "$@"

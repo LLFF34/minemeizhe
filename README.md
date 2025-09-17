@@ -58,6 +58,7 @@ yarn install
 
 ## 3. 完成登录
 
+0. 执行 `bash ./bin/run.sh -h` 查看帮助信息
 1. 保持 session_id 不变登录
     1. 获取登录链接: `bash ./bin/run.sh get_code`
     2. 设置 code 变量: `code=eq0Ykzq2GYzBjsxfHAIIdHPl3347192`
@@ -86,10 +87,10 @@ npx cypress run      # 命令行运行页面加载结果测试---推荐
 npx cypress run --spec cypress/e2e/ymjiazaijieguo.cy.js
 
 #执行报告推送到飞书----常用
-node ./utils/generate-feishu-report.js     
+node ./utils/generate-feishu-report.js
 
 #执行满减模块
-npx cypress run --spec cypress/e2e/1-myproject/meizhe2012/main-process-manjian.cy.js 
+npx cypress run --spec cypress/e2e/1-myproject/meizhe2012/main-process-manjian.cy.js
 
 #/执行折扣模块
 npx cypress run --spec cypress/e2e/1-myproject/meizhe2012/main-process-putongzhekou.cy.js

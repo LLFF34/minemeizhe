@@ -5,6 +5,8 @@ const generator = require('mochawesome-report-generator');
 const fs = require('fs');
 const path = require('path');
 const projectPath = path.dirname(__dirname);
+const isDev = process.env.NODE_ENV === 'development';
+const titlePrefix = isDev ? `[开发环境] ${process.env.TEST_ENV_ADDR}` : '[线上环境]';
 const FEISHU_TOKEN = process.env.FEISHU_TOKEN || '805e99f4-6263-497b-99df-81e907e79954';
 
 
@@ -101,7 +103,7 @@ const message = {
   content: {
     post: {
       zh_cn: {
-        title: `${failures > 0 ? '❌' : '✅'}美折测试报告汇总`,
+        title: `${failures > 0 ? '❌' : '✅'}${titlePrefix}美折测试报告汇总`,
         content: [
           //添加title
           [{tag: "text",text: `测试内容: ${restitle}`}],
