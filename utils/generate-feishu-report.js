@@ -11,6 +11,7 @@ const FEISHU_TOKEN = process.env.FEISHU_TOKEN || '805e99f4-6263-497b-99df-81e907
 // ================= 配置常量 =================
 const CONFIG = {
   REPORT_DIR: path.join(projectPath, 'mochawesome-report'),
+  SCREENSHOTS_DIR: path.join(projectPath, 'cypress', 'screenshots'),
   REPORT_PATTERN: 'mochawesome.json',
   FEISHU_WEBHOOK: `https://open.feishu.cn/open-apis/bot/v2/hook/${FEISHU_TOKEN}`
 };
@@ -112,7 +113,7 @@ const message = {
           [{tag: "text",text: `测试时间: ${new Date().toLocaleString()}`}],
           [{tag: "text",text: `报告路径: ${path.join(CONFIG.REPORT_DIR, 'mochawesome.html')}`}],
           // 添加查看截图路径
-          [{tag: "text",text: `截图路径: ${path.join('C:/Users/zhanglu/meizhe2025/cypress/screenshots')}`}],
+          [{tag: "text",text: `截图路径: ${CONFIG.SCREENSHOTS_DIR}`}],
           // 添加失败用例详情
           ...(failures > 0 ? [
             [{tag: "text", text: "\n 失败用例详情:"}],
