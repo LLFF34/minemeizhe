@@ -1,5 +1,9 @@
 #!/bin/bash
 
+set -e
+
+ROOT_DIR="$(cd "$(dirname "$(dirname "$BASH_SOURCE[0]")")" && pwd)"
+
 DEVELOPMENT="development"
 PRODUCTION="production"
 
@@ -9,6 +13,10 @@ IS_PROD=true
 if [[ ${NODE_ENV} == ${DEVELOPMENT} ]]; then
     IS_PROD=false
 fi
+
+BUILD_HOME=${ROOT_DIR}
+BUILD_IMAGE=${BUILD_IMAGE:-"mz-ui-test"}
+BUILD_TAG="cypress"
 
 function print_success() {
     echo -e "\033[32m$1\033[0m"
@@ -83,6 +91,12 @@ function print_help() {
     print_sub_text "bash $0 wireless_gzyl"
     print_text "12. 执行幸运抽奖:"
     print_sub_text "bash $0 wireless_xycj"
+    print_text "13. 构建Docker镜像:"
+    print_sub_text "bash $0 build"
+    print_text "14. 本地运行CI:"
+    print_sub_text "bash $0 ci"
+    print_text "14. Docker运行CI:"
+    print_sub_text "bash $0 docker_ci"
 }
 
 function exec_get_code() {
@@ -220,6 +234,37 @@ function main() {
         report|page|promotion_mj|promotion_zk|shuiyin|wireless_gzyl|wireless_xycj)
             load_env
             exec_"${cmd}" "$@"
+            ;;
+        build)
+            BUILD_HOME=${BUILD_HOME} BUILD_IMAGE=${BUILD_IMAGE} BUILD_TAG=${BUILD_TAG} bash ./bin/build_image.sh
+            ;;
+        docker_ci)
+            load_env
+            print_success "启动容器测试, 报告目录: ${MOCHAWESOME_REPORT_DIR}, 截图目录: ${SCREENSHOTS_DIR}"
+            container_name="${BUILD_IMAGE}_docker_ci"
+            docker stop ${container_name} || true
+            docker rm ${container_name} || true
+            docker run --name ${container_name} \
+                -v ${MOCHAWESOME_REPORT_DIR}:/code/mochawesome-report \
+                -v ${SCREENSHOTS_DIR}:/code/cypress/screenshots \
+                -e NODE_ENV=${NODE_ENV} \
+                -e TEST_HOST_PORT=${TEST_HOST_PORT} \
+                -e SESSION_ID=${SESSION_ID} \
+                -e FEISHU_TOKEN=${FEISHU_TOKEN} \
+                ${BUILD_IMAGE}:${BUILD_TAG} \
+                bash -c "bash ./bin/run.sh ci $@"
+            ;;
+        ci)
+            load_env
+            exec_login_by_token "$@"
+            exec_page || true
+            exec_report
+            ;;
+        batch)
+            load_env
+            for i in "$@"; do
+                exec_"${i}"
+            done
             ;;
         -h | --help)
             print_help

@@ -1,0 +1,56 @@
+.git/
+# Editors
+**/.vscode/
+**/.idea/
+
+# Node Dependency directories
+**/node_modules/
+
+# Byte-compiled / optimized / DLL files
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+
+# Celery stuff
+**/celerybeat-schedule
+**/celerybeat.pid
+
+# pyenv
+**/.python-version
+
+# Environments
+**/.env
+**/.venv
+**/env/
+**/venv/
+**/ENV/
+**/env.bak/
+**/venv.bak/
+
+# Unit test / coverage reports
+**/htmlcov/
+**/.tox/
+**/.nox/
+**/.coverage
+**/.coverage.*
+**/.cache
+**/nosetests.xml
+**/coverage.xml
+**/*.cover
+**/*.py,cover
+**/.hypothesis/
+**/.pytest_cache/
+
+##
+## Project Customization
+##
+
+**/*.log
+
+# test files
+pytest_result_py3.xml
+pytest_coverage_py3.xml
+
+# report
+**/mochawesome-report/
+**/cypress/screenshots/

@@ -6,6 +6,8 @@ export http_proxy=${HTTP_PROXY}
 export https_proxy=${HTTP_PROXY}
 export SESSION_ID=${SESSION_ID:-"d63264bd-7194-4bbd-84e1-000123456789"}
 export FEISHU_TOKEN=${FEISHU_TOKEN:-"03ac6713-2593-4ed9-ae6d-9f5059b606a2"}
+export MOCHAWESOME_REPORT_DIR=${MOCHAWESOME_REPORT_DIR:-"/tmp/mz-ui-test/mochawesome-report"}
+export SCREENSHOTS_DIR=${SCREENSHOTS_DIR:-"/tmp/mz-ui-test/screenshots"}
 if [[ "${TEST_HOST_PORT}" =~ ^test[0-9]\.goodtp\.com:87[0-9]0$ ]]; then
     # 格式: test[x].goodtp.com:87[y]0
     machine_num="${TEST_HOST_PORT:(4):1}"

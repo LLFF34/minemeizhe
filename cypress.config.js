@@ -7,6 +7,22 @@ const screenshotsPath = path.join(__dirname, 'cypress/screenshots');
 const session_id = process.env.SESSION_ID || 'd9d97855-bcaf-4584-8e6c-a1826d8e9ac6';
 console.log("cypress config session_id:", session_id);
 
+
+function removeDir(dirPath, removeSelf) {
+  if (!fs.existsSync(dirPath)) {
+    return
+  }
+  if (removeSelf) {
+    fs.rmSync(dirPath, { recursive: true });
+    return
+  }
+  const items = fs.readdirSync(dirPath);
+  for (const item of items) {
+    const itemPath = path.join(dirPath, item);
+    fs.rmSync(itemPath, { recursive: true, force: true });
+  }
+}
+
 module.exports = defineConfig({
   env: {
     session_id: session_id,
@@ -35,27 +51,22 @@ module.exports = defineConfig({
       on('before:run', () => {
         // 清理mochawesome-report目录
         console.log('开始前清理mochawesome-report目录');
-        //const reportPath = path.join(__dirname, 'mochawesome-report');
-
         // 清理旧的测试报告
-        if (fs.existsSync(reportPath)) {
-          fs.rmSync(reportPath, { recursive: true });
-
-          // 清理mochawesome-report目录
-          console.log('开始前清理screenshots目录');
-
-          if (fs.existsSync(screenshotsPath)) {
-            fs.rmSync(screenshotsPath, { recursive: true });
-          }
-        }
+        removeDir(reportPath);
+        // 清理mochawesome-report目录
+        console.log('开始前清理screenshots目录');
+        removeDir(screenshotsPath)
       })
 
    
 
       on('before:browser:launch', (browser, launchOptions) => {
-        if (browser.name === 'chrome') {
+        console.log("browser name:", browser.name);
+        if (['chrome', 'chromium', 'electron'].includes(browser.name)) {
           launchOptions.args.push('--disable-blink-features=AutomationControlled');
           launchOptions.args.push('--disable-web-security');
+          launchOptions.args.push('--disable-gpu'); // Disable GPU acceleration
+          launchOptions.args.push('--enable-unsafe-swiftshader'); // Opt into unsafe SwiftShader
         }
         return launchOptions;
       });
