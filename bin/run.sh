@@ -56,6 +56,7 @@ function load_env() {
 
 
     print_success "NODE_ENV: ${NODE_ENV}, IS_PROD: ${IS_PROD}, SESSION_ID: ${SESSION_ID}, HTTP_PROXY: ${HTTP_PROXY}"
+    print_success "MOCHAWESOME_REPORT_DIR: ${MOCHAWESOME_REPORT_DIR}, SCREENSHOTS_DIR: ${SCREENSHOTS_DIR}"
 }
 
 function print_help() {
@@ -66,8 +67,8 @@ function print_help() {
     print_sub_text "3. SESSION_ID , 线上、测试环境默认值不同"
     print_sub_text "4. FEISHU_TOKEN , 线上、测试环境默认值不同"
     print_sub_text "5. SUCCESSFUL_REPORT_BEEN_SENT , 测试成功的报告是否发送飞书通知，默认 true"
-    print_sub_text "6. MOCHAWESOME_REPORT_DIR , 报告目录，默认 /tmp/mz-ui-test/mochawesome-report"
-    print_sub_text "7. SCREENSHOTS_DIR , 截图目录，默认 /tmp/mz-ui-test/screenshots"
+    print_sub_text "6. MOCHAWESOME_REPORT_DIR , 报告目录，默认 ./mochawesome-report"
+    print_sub_text "7. SCREENSHOTS_DIR , 截图目录，默认 ./cypress/screenshots"
     print_text "1. 获取登录授权码链接:"
     print_sub_text "bash $0 get_code"
     print_warning "测试环境访问如下函数需要先设置 export NODE_ENV=development"
@@ -99,7 +100,7 @@ function print_help() {
     print_text "14. 本地运行CI:"
     print_sub_text "bash $0 ci"
     print_text "14. Docker运行CI:"
-    print_sub_text "bash $0 docker_ci"
+    print_sub_text "bash $0 docker ci"
 }
 
 function exec_get_code() {
@@ -214,6 +215,21 @@ function exec_report {
     node utils/generate-feishu-report.js
 }
 
+function exec_dbus {
+    # 启动系统级 DBus 服务
+    service dbus start
+    sleep 1
+
+    # 启动虚拟 X11 显示器(解决 X11 依赖问题)
+    export DISPLAY=":99"
+    Xvfb ${DISPLAY} -screen 0 1280x720x16 &
+    sleep 1
+
+    # DBus 会话启动
+    DBUS_SOCKET=$(mktemp -u /tmp/dbus-XXXXXX)
+    export DBUS_SESSION_BUS_ADDRESS=$(dbus-daemon --session --fork --address=unix:path=${DBUS_SOCKET} --print-address)
+}
+
 function main() {
     # 命令行参数小于 1 时打印提示信息后退出
     if [ $# -lt 1 ]; then
@@ -227,7 +243,7 @@ function main() {
             load_env
             cypress "$@"
             ;;
-        get_code)
+        get_code|dbus)
             exec_"${cmd}" "$@"
             ;;
         login|login_by_token)
@@ -241,7 +257,7 @@ function main() {
         build)
             BUILD_HOME=${BUILD_HOME} BUILD_IMAGE=${BUILD_IMAGE} BUILD_TAG=${BUILD_TAG} bash ./bin/build_image.sh
             ;;
-        docker_ci)
+        docker)
             load_env
             print_success "启动容器测试, 报告目录: ${MOCHAWESOME_REPORT_DIR}, 截图目录: ${SCREENSHOTS_DIR}"
             container_name="${BUILD_IMAGE}_docker_ci"
@@ -255,12 +271,16 @@ function main() {
                 -e SESSION_ID=${SESSION_ID} \
                 -e FEISHU_TOKEN=${FEISHU_TOKEN} \
                 -e SUCCESSFUL_REPORT_BEEN_SENT=${SUCCESSFUL_REPORT_BEEN_SENT} \
+                -e JENKINS_REPORT_URL=${JENKINS_REPORT_URL} \
+                -e SCREENSHOTS_NAME=${SCREENSHOTS_NAME} \
                 ${BUILD_IMAGE}:${BUILD_TAG} \
-                bash -c "bash ./bin/run.sh ci $@"
+                bash -c "bash ./bin/run.sh $@"
             ;;
         ci)
             load_env
             exec_login_by_token "$@"
+            grep -q 'docker' /proc/1/cgroup && exec_dbus || true
+            echo "DBUS_SESSION_BUS_ADDRESS: ${DBUS_SESSION_BUS_ADDRESS}"
             exec_page || true
             exec_report
             ;;

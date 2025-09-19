@@ -1,12 +1,9 @@
 const { defineConfig } = require('cypress');
 const fs = require('fs');
 const path = require('path');
-const reportPath = path.join(__dirname, 'mochawesome-report');
-const screenshotsPath = path.join(__dirname, 'cypress/screenshots');
+const constants = require('./utils/constants');
 
-const session_id = process.env.SESSION_ID || 'd9d97855-bcaf-4584-8e6c-a1826d8e9ac6';
-console.log("cypress config session_id:", session_id);
-
+console.log("cypress config sessionId:", constants.sessionId);
 
 function removeDir(dirPath, removeSelf) {
   if (!fs.existsSync(dirPath)) {
@@ -19,17 +16,24 @@ function removeDir(dirPath, removeSelf) {
   const items = fs.readdirSync(dirPath);
   for (const item of items) {
     const itemPath = path.join(dirPath, item);
-    fs.rmSync(itemPath, { recursive: true, force: true });
+    try {
+      fs.rmSync(itemPath, { recursive: true, force: true });
+    } catch (error) {
+      console.error("removeDir", itemPath, "error:", error.message);
+    }
   }
 }
 
 module.exports = defineConfig({
+  experimentalCspAllowList: true,
+  screenshotOnRunFailure: true,
+  // experimentalRunEvents: true,
   env: {
-    session_id: session_id,
+    sessionId: constants.sessionId,
   },
   e2e: {
-    env:{
-      session_id: session_id,
+    env: {
+      sessionId: constants.sessionId,
     },
     baseUrl: 'https://meizhe.meideng.net',
     specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
@@ -37,28 +41,20 @@ module.exports = defineConfig({
     viewportHeight: 900,
     video: false,
     videoUploadOnPasses: false,
-    reporter: 'mochawesome',
-    reporterOptions: {
-      reportDir: 'mochawesome-report',
-      reportFilename: 'mochawesome',
-      overwrite: false, 
-      json: true,
-      quiet: true,
-    },
+    reporter: 'cypress-mochawesome-reporter',
+    reporterOptions: constants.reporterOptions,
     setupNodeEvents(on, config) {
-      
+
       //清理旧的mochawesome-report目录
       on('before:run', () => {
         // 清理mochawesome-report目录
         console.log('开始前清理mochawesome-report目录');
         // 清理旧的测试报告
-        removeDir(reportPath);
+        removeDir(constants.reportPath);
         // 清理mochawesome-report目录
         console.log('开始前清理screenshots目录');
-        removeDir(screenshotsPath)
+        removeDir(constants.screenshotsPath)
       })
-
-   
 
       on('before:browser:launch', (browser, launchOptions) => {
         console.log("browser name:", browser.name);
@@ -81,8 +77,20 @@ module.exports = defineConfig({
           }
         },
       });
+
+      on('after:screenshot', (details) => {
+        const oldImgPath = details.path
+        const prefix = constants.screenshotsName == constants.originScreenshotsName ? '' : constants.screenshotsName
+        const newImgPath = `${prefix}/${constants.removeProjectPathPrefix(oldImgPath, constants.screenshotsPath)}`
+        return new Promise((resolve, reject) => {
+          // fs.rename(oldImgPath, newImgPath, (err) => {
+          //   if (err) return reject(err)
+
+          resolve({ path: newImgPath })
+          // })
+        })
+      })
     },
 
   },
- 
 });
