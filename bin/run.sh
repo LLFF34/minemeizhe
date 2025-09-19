@@ -65,6 +65,9 @@ function print_help() {
     print_sub_text "2. TEST_HOST_PORT, 线上环境无效，默认 test5:8730 内网环境"
     print_sub_text "3. SESSION_ID , 线上、测试环境默认值不同"
     print_sub_text "4. FEISHU_TOKEN , 线上、测试环境默认值不同"
+    print_sub_text "5. SUCCESSFUL_REPORT_BEEN_SENT , 测试成功的报告是否发送飞书通知，默认 true"
+    print_sub_text "6. MOCHAWESOME_REPORT_DIR , 报告目录，默认 /tmp/mz-ui-test/mochawesome-report"
+    print_sub_text "7. SCREENSHOTS_DIR , 截图目录，默认 /tmp/mz-ui-test/screenshots"
     print_text "1. 获取登录授权码链接:"
     print_sub_text "bash $0 get_code"
     print_warning "测试环境访问如下函数需要先设置 export NODE_ENV=development"
@@ -251,6 +254,7 @@ function main() {
                 -e TEST_HOST_PORT=${TEST_HOST_PORT} \
                 -e SESSION_ID=${SESSION_ID} \
                 -e FEISHU_TOKEN=${FEISHU_TOKEN} \
+                -e SUCCESSFUL_REPORT_BEEN_SENT=${SUCCESSFUL_REPORT_BEEN_SENT} \
                 ${BUILD_IMAGE}:${BUILD_TAG} \
                 bash -c "bash ./bin/run.sh ci $@"
             ;;

@@ -18,6 +18,7 @@ function main() {
     export TEST_HOST_PORT=${TEST_HOST_PORT}
     export MOCHAWESOME_REPORT_DIR="${RESULTS_DIR}/mochawesome-report"
     export SCREENSHOTS_DIR="${RESULTS_DIR}/screenshots"
+    export SUCCESSFUL_REPORT_BEEN_SENT="false"
     # python -m http.server 8856 -d ${RESULTS_ROOT}
     bash -x ./bin/run.sh build
     bash -x ./bin/run.sh docker_ci
