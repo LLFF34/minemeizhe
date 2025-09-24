@@ -21,3 +21,17 @@ Cypress.on('uncaught:exception', (e, runnable) => {
     console.log('捕获到异常:', e.message);
     return false; // 防止 Cypress 将此异常记录为测试失败
   });
+
+  
+// 监听测试运行完成事件，在测试失败时截图
+Cypress.on('test:after:run', (test, runnable) => {
+  if (test.state === 'failed') {
+    const screenshotName = `failed-${test.title.replace(/\s+/g, '-')}-${Date.now()}`;
+    cy.screenshot(screenshotName, {
+      capture: 'fullPage', // 捕获整个页面
+      overwrite: false    // 不覆盖已有截图
+    }).then(() => {
+      console.log(`测试失败截图已保存: ${screenshotName}`);
+    });
+  }
+});

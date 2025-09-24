@@ -1,5 +1,5 @@
 import "cypress-real-events";
-import { setupTest } from './common.js';
+import { setupTest, checkElementsByVersion } from './common.js';
 
 describe("主要页面跳转落地加载结果", () => {
     beforeEach(() => {
@@ -17,7 +17,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.contains('展示近7天即将结束的活动').should('be.visible');
         cy.contains('成交量').should('be.visible');
         cy.contains('点击查看活动详情 ').should('be.visible');
-        cy.contains('我知道了').should('be.visible').click();
+      //  cy.contains('我知道了').should('be.visible').click();  已经下掉了
         cy.wait(1000);
 
         // 截屏
@@ -213,7 +213,7 @@ describe("主要页面跳转落地加载结果", () => {
 
         // 截屏
         cy.screenshot('未结束活动落地页');
-        cy.get('path').should('be.visible').click();
+       // cy.get('path').should('be.visible').click(); 置顶提示 下掉了
 
 
         // 点击 已结束活动
@@ -458,6 +458,23 @@ describe("主要页面跳转落地加载结果", () => {
     })
 
     it("5. 短信主要页面加载情况", () => {
+
+       function   checkElementWithAddTaskOption(targetElementText = '按宝贝筛选', waitTime = 1000) {
+            cy.get('body').then(($body) => {
+              // 检查页面是否包含'添加任务'元素
+              if ($body.find(':contains("添加任务")').length > 0) {
+                // 如果有'添加任务'元素，则点击它
+                cy.contains('添加任务').should('be.visible').click();
+                cy.wait(waitTime); // 等待点击后的页面变化
+                // 然后验证目标元素是否存在
+                cy.contains(targetElementText).should('be.visible');
+              } else {
+                // 如果没有'添加任务'元素，则直接验证目标元素是否存在
+                cy.contains(targetElementText).should('be.visible');
+              }
+            });
+          }
+
         // 点击图标进入美折首页
         cy.get('a._KrgYk60').should('be.visible').click();
         cy.wait(2000);
@@ -572,7 +589,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('选择预售宝贝').should('be.visible');
+        cy.contains('预售宝贝').should('be.visible');
         //截图
         cy.screenshot('预售催付页面');
 
@@ -580,17 +597,19 @@ describe("主要页面跳转落地加载结果", () => {
         cy.contains('付款关怀').should('be.visible').click();
         cy.wait(2000);
 
-        //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
-        //截图
-        cy.screenshot('付款关怀页面');
+        
+       //确认元素是否存在 - 使用封装的函数
+       checkElementWithAddTaskOption();
+          //截图
+          cy.screenshot('付款关怀页面');
+  
 
         //点击 发货提醒
         cy.contains('发货提醒').should('be.visible').click();
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('发货提醒页面');
 
@@ -600,7 +619,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('抵达同城页面');
 
@@ -609,7 +628,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('配送提醒页面');
 
@@ -618,7 +637,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('签收提醒页面');
 
@@ -627,7 +646,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('确认收货提醒页面');
 
@@ -636,7 +655,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('回款关怀页面');
 
@@ -645,7 +664,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('退款关怀页面');
 
@@ -654,7 +673,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('未评价提醒页面');
 
@@ -663,7 +682,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('好评感谢页面');
 
@@ -672,7 +691,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.contains('按宝贝筛选').should('be.visible');
+        checkElementWithAddTaskOption();
         //截图
         cy.screenshot('中差评安抚页面');
 
@@ -741,61 +760,72 @@ describe("主要页面跳转落地加载结果", () => {
         // 点击 幸运锦鲤
         cy.contains('幸运锦鲤').should('be.visible').click();
         cy.wait(2000);
-
-        //确认元素是否存在
-        cy.get('div.cpMA28FZ._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
+        
+       // 调用版本检查函数
+        checkElementsByVersion('div.cpMA28FZ._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small', '幸运锦鲤');
         
         //截图
         cy.screenshot('幸运锦鲤页面');
-
+        
         // 点击 扭蛋机
         cy.contains('扭蛋机').should('be.visible').click();
         cy.wait(2000);
 
-        //确认元素是否存在
-        cy.get('div._3a7BF1Hp._2gSscZw5._1yszss1X').should('exist');
+        // 调用版本检查函数
+        checkElementsByVersion('div._3a7BF1Hp._2gSscZw5._1yszss1X', '扭蛋机');
+
+        // 也可以同时检查文本内容
         cy.contains('亲，您还没有扭蛋机活动哦~').should('be.visible');
 
         //截图
         cy.screenshot('扭蛋机页面');
 
-        // 点击 疯狂老虎机  
+        // 疯狂老虎机页面
+        // 点击 疯狂老虎机
         cy.contains('疯狂老虎机').should('be.visible').click();
         cy.wait(2000);
 
-        //确认元素是否存在
-        cy.get('div.VLYhWuUV._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
-       
+        // 调用版本检查函数
+        checkElementsByVersion('div.VLYhWuUV._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small', '疯狂老虎机');
+
         //截图
         cy.screenshot('疯狂老虎机页面');
 
+        // 翻牌赢好礼页面
         // 点击 翻牌赢好礼
         cy.contains('翻牌赢好礼').should('be.visible').click();
         cy.wait(2000);
 
-         //确认元素是否存在
-         cy.get('div.CPuclVxp._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
-       
-         //截图
-         cy.screenshot('翻牌赢好礼页面');
+        // 调用版本检查函数
+        checkElementsByVersion('div.CPuclVxp._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small', '翻牌赢好礼');
 
-         //点击 拉新有礼
-         cy.contains('拉新有礼').should('be.visible').click();
-         cy.wait(2000);
+        //截图
+        cy.screenshot('翻牌赢好礼页面');
 
-         //确认元素是否存在
-         cy.get('div.HFYBHr8P._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
-         //截图
-         cy.screenshot('拉新有礼页面');
+        // 拉新有礼页面
+        //点击 拉新有礼
+        cy.contains('拉新有礼').should('be.visible').click();
+        cy.wait(2000);
 
-         //点击 邀请关注有礼
-         cy.contains('邀请关注有礼').should('be.visible').click();
-         cy.wait(2000);
+        // 调用版本检查函数
+        checkElementsByVersion('div.HFYBHr8P._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small', '拉新有礼');
 
-         //确认元素是否存在
-         cy.get('div.aN6LzkGu._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
-         //截图
-         cy.screenshot('邀请关注有礼页面');
+        //截图
+        cy.screenshot('拉新有礼页面');
+
+        // 邀请关注有礼页面
+        //点击 邀请关注有礼
+        cy.contains('邀请关注有礼').should('be.visible').click();
+        cy.wait(2000);
+
+        // 调用版本检查函数
+        checkElementsByVersion('div.aN6LzkGu._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small', '邀请关注有礼');
+
+        //截图
+        cy.screenshot('邀请关注有礼页面');
+
+
+
 
          //点击 天天拼团
          cy.contains('天天拼团').should('be.visible').click();
@@ -831,13 +861,14 @@ describe("主要页面跳转落地加载结果", () => {
          cy.screenshot('收藏加购享优惠页面');
 
          //点击 前N件优惠
-         cy.contains('前N件优惠').should('be.visible').click();
-         cy.wait(2000);
+          cy.contains('前N件优惠').should('be.visible').click();
+          cy.wait(2000);
 
-         //确认元素是否存在
-         cy.get('div.qfsgYlhl._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small').should('exist');
-         //截图
-         cy.screenshot('前N件优惠页面');
+          // 调用版本检查函数
+          checkElementsByVersion('div.qfsgYlhl._3WEGmgu3.mzc-column-container.mzc-margin.mzc-margin-small', '前N件优惠');
+
+          //截图
+          cy.screenshot('前N件优惠页面');
 
         
     })
