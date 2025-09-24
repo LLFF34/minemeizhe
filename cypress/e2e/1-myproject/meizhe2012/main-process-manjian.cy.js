@@ -9,8 +9,9 @@ Cypress.on('uncaught:exception', (err, runnable) => {
 
 describe('满减/满包邮活动主流程',()=>{
     beforeEach(()=>{
-        cy.viewport(1280,1280);
         setCustomCookies();
+        cy.viewport(1280,1280);
+        
         cy.window().then((win) =>{
             win.ga = () =>{};
         });

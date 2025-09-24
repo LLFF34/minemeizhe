@@ -13,7 +13,7 @@ module.exports = defineConfig({
   },
   e2e: {
     env:{
-      session:"f4735d0a-ec02-4013-8b2b-07ec5f033353",
+      session:"aa34d566-7267-46c8-8707-e6e0a773a447",
     },
     baseUrl: 'https://meizhe.meideng.net',
     specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',

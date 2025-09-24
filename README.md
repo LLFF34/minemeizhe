@@ -62,7 +62,7 @@ yarn install
     1. 获取登录链接: `bash ./bin/run.sh get_code`
     2. 设置 code 变量: `code=eq0Ykzq2GYzBjsxfHAIIdHPl3347192`
     3. 按指定 session_id 进行登录: `code=${code} bash ./bin/run.sh login`
-2. 或者直接修改 session_id 登录，修改 `cypress.config.js#7` 中的 `SESSION_ID` 为登录后的 session_id
+2. 或者直接修改 session_id 登录，修改cypress/e2e文件夹中 `common.js#` 中的 `SESSION_ID` 为登录后的 session_id
 3. 运行测试
    1. 线上环境: 直接运行 `npx cypress open` 或者 `bash ./bin/run.sh cypress open`
    2. 测试环境: `TEST_HOST_PORT=xxx ENV=development bash ./bin/run.sh cypress open`

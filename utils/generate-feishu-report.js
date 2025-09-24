@@ -5,7 +5,7 @@ const generator = require('mochawesome-report-generator');
 const fs = require('fs');
 const path = require('path');
 const projectPath = path.dirname(__dirname);
-const FEISHU_TOKEN = process.env.FEISHU_TOKEN || '805e99f4-6263-497b-99df-81e907e79954';
+const FEISHU_TOKEN = process.env.FEISHU_TOKEN || 'f131644d-a3a1-48d6-a96d-ccd87a72291b';
 
 
 // ================= 配置常量 =================
