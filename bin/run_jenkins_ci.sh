@@ -17,12 +17,11 @@ function main() {
     export TEST_HOST_PORT=${TEST_HOST_PORT}
     export MOCHAWESOME_REPORT_DIR="${RESULTS_ROOT}/mochawesome-report"
     export SCREENSHOTS_DIR="${RESULTS_ROOT}/mochawesome-report"
-    export SCREENSHOTS_NAME="/job/测试环境自动化测试/${BUILD_ID}/MochawesomeReport"
+    export SCREENSHOTS_NAME="."
     export SUCCESSFUL_REPORT_BEEN_SENT="false"
-    export JENKINS_REPORT_URL="https://jenkins.i.meideng.net${SCREENSHOTS_NAME}/mochawesome.html"
+    export JENKINS_REPORT_URL="https://jenkins.i.meideng.net/job/美折UI自动化测试/${BUILD_ID}/MochawesomeReport/mochawesome.html"
     # python -m http.server 8856 -d ${RESULTS_ROOT}
-    bash -x ./bin/run.sh build
-    bash -x ./bin/run.sh docker ci
+    bash -x ./bin/run.sh docker "$@"
 }
 
 main "$@"

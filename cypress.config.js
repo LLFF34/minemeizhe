@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const constants = require('./utils/constants');
 
-console.log("cypress config sessionId:", constants.sessionId);
+console.log("cypress config sessionId:", constants.sessionId, "enableServices:", constants.enableServices);
 
 function removeDir(dirPath, removeSelf) {
   if (!fs.existsSync(dirPath)) {
