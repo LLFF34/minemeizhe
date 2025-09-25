@@ -40,8 +40,8 @@ function setupTest() {
 function checkElementsByVersion(nonPremiumSelector, activityName = '') {
   cy.get('body').then(($body) => {
     // 检查右上角版本是否为旗舰版
-    const isPremiumVersion = $body.text().includes('旗舰') ||
-      $body.find(':contains("旗舰")').length > 0;
+    const isPremiumVersion = $body.text().includes('旗舰体验') ||
+      $body.find(':contains("旗舰体验")').length > 0;
 
     const activityPrefix = activityName ? `${activityName} - ` : '';
 

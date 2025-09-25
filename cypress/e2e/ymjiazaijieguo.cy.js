@@ -11,6 +11,8 @@ describe("主要页面跳转落地加载结果", () => {
         // 导航栏跳转
         cy.contains('促销').should('be.visible').click();
         cy.wait(2000);
+        // 处理弹窗
+        cy.contains('知道了').should('be.visible').click(); 
 
         // 确认元素是否存在
         cy.get('div.mz-nav-screen-bar._1RoRMXu4._37POTSUj.mzc-row-container.mzc-margin.mzc-margin-small').should('exist');
@@ -207,6 +209,9 @@ describe("主要页面跳转落地加载结果", () => {
         // 点击 为结束活动
         cy.contains('未结束活动').should('be.visible').click();
         cy.wait(2000);
+
+        //处理弹窗
+        cy.contains('知道了').should('be.visible').click();
 
         // 确认元素是否存在
         cy.get('div.pxzArvh5').should('exist');
