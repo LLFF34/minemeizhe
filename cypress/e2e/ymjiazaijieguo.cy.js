@@ -1,6 +1,8 @@
 import "cypress-real-events";
 import { setupTest, checkElementsByVersion } from './common.js';
 
+const constants = require('../../utils/constants');
+
 describe("主要页面跳转落地加载结果", () => {
     beforeEach(() => {
       setupTest();
@@ -335,6 +337,9 @@ describe("主要页面跳转落地加载结果", () => {
     })
 
     it("4. 素材主要页面加载情况", () => {
+        if (!constants.enableServices.shuiyin) {
+          return
+        }
         // 点击图标进入美折首页
         cy.get('a._KrgYk60').should('be.visible').click();
         cy.wait(2000);
@@ -463,6 +468,9 @@ describe("主要页面跳转落地加载结果", () => {
     })
 
     it("5. 短信主要页面加载情况", () => {
+        if (!constants.enableServices.sms) {
+          return
+        }
 
        function   checkElementWithAddTaskOption(targetElementText = '按宝贝筛选', waitTime = 1000) {
             cy.get('body').then(($body) => {
@@ -703,6 +711,9 @@ describe("主要页面跳转落地加载结果", () => {
     })
 
     it("6. 互动主要页面加载情况", () => {
+        if (!constants.enableServices.kanjia) {
+          return
+        }
 
         cy.get('a._KrgYk60').should('be.visible').click();
         cy.wait(2000);
@@ -879,7 +890,9 @@ describe("主要页面跳转落地加载结果", () => {
     })
 
     it("7. 涨粉引流主要页面加载情况", () => {
-        
+        if (!constants.enableServices.kanjia) {
+          return
+        }
         cy.get('a._KrgYk60').should('be.visible').click();
         cy.wait(2000);
 
