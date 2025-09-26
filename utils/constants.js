@@ -12,7 +12,7 @@ const sessionId = process.env.SESSION_ID || 'b8500172-6aa4-475d-934f-c432fc1b710
 const feishuToken = process.env.FEISHU_TOKEN || 'f131644d-a3a1-48d6-a96d-ccd87a72291b';
 const ignoreSuccessfulReport = process.env.SUCCESSFUL_REPORT_BEEN_SENT === 'false';
 const jenkinsReportUrl = process.env.JENKINS_REPORT_URL || '';
-const enableServicesSet = new Set((process.env.ENABLE_SERVICES || 'meizhe,mshow,sms,kanjia,shuiyin').split(',').filter(i => i));
+const enableServicesSet = new Set((process.env.ENABLE_SERVICES || 'meizhe mshow sms kanjia shuiyin').split(' ').filter(i => i));
 const enableServices = {
     meizhe: enableServicesSet.has('meizhe'),
     mshow: enableServicesSet.has('mshow'),

@@ -290,7 +290,7 @@ function main() {
                 -e SUCCESSFUL_REPORT_BEEN_SENT=${SUCCESSFUL_REPORT_BEEN_SENT} \
                 -e JENKINS_REPORT_URL=${JENKINS_REPORT_URL} \
                 -e SCREENSHOTS_NAME=${SCREENSHOTS_NAME} \
-                -e ENABLE_SERVICES=${ENABLE_SERVICES} \
+                -e ENABLE_SERVICES="${ENABLE_SERVICES}" \
                 ${BUILD_IMAGE}:${BUILD_TAG} \
                 bash -c "bash ./bin/run.sh ${remaining_args[*]}"
             ;;
