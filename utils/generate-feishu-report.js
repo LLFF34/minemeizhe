@@ -27,6 +27,23 @@ async function sendFeishuMessage(message) {
   await axios.post(`https://open.feishu.cn/open-apis/bot/v2/hook/${constants.feishuToken}`, message);
 }
 
+function processMergedReport(mergedReport) {
+  mergedReport.results.forEach(result => {
+    result.suites.forEach(suite => {
+      suite.tests.forEach(test => {
+        const orginContext = JSON.parse(test.context);
+        if (Array.isArray(orginContext)) {
+          return;
+        }
+        const newContext = orginContext.value.flat().map(item => {
+          return { "title": item, "value": [[item]] }
+        });
+        test.context = JSON.stringify(newContext);
+      });
+    });
+  });
+  return mergedReport;
+}
 
 // ================= 核心功能 =================
 async function generateReport() {
@@ -75,9 +92,9 @@ async function generateReport() {
 
     // 3. 合并所有测试结果文件
     console.log('正在合并测试结果文件...');
-    const mergedReport = await merge({
+    const mergedReport = processMergedReport(await merge({
       files: jsonFiles
-    });
+    }));
 
     // 4. 生成 HTML 报告
     console.log('正在生成 HTML 报告...');
