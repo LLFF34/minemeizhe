@@ -157,7 +157,7 @@ function exec_login_by_token() {
     fi
 
     print_success "用户: ${nick}, Token: ${token}, 执行登录操作"
-    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?access_token=${token}&user_nick=${nick}&w2_expires_in=600&form=a&fmt=json" | jq
+    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?access_token=${token}&user_nick=${nick}&w2_expires_in=1800&form=a&fmt=json" | jq
     print_empty_line
 
     print_success "执行获取用户信息操作"
