@@ -228,7 +228,10 @@ function exec_report {
 
 
 function exec_dbus {
-    grep -q 'docker' /proc/1/cgroup || return 0
+    if [[ $(service dbus status | grep -c "failed") -eq 0 ]]; then
+        print_warning "dbus 已启动，跳过执行。"
+        return
+    fi
     # 启动系统级 DBus 服务
     service dbus start
     sleep 1
