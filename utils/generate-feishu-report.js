@@ -27,12 +27,28 @@ async function sendFeishuMessage(message) {
   await axios.post(`https://open.feishu.cn/open-apis/bot/v2/hook/${constants.feishuToken}`, message);
 }
 
+function isInvalidArray(data) {
+  return !data || !Array.isArray(data) || data.length === 0;
+}
+
 function processMergedReport(mergedReport) {
+  if (!mergedReport || isInvalidArray(mergedReport.results)) {
+    return mergedReport;
+  }
   mergedReport.results.forEach(result => {
+    if (!result || isInvalidArray(result.suites)) {
+      return;
+    }
     result.suites.forEach(suite => {
+      if (!suite || isInvalidArray(suite.tests)) {
+        return;
+      }
       suite.tests.forEach(test => {
+        if (!test.context) {
+          return;
+        }
         const orginContext = JSON.parse(test.context);
-        if (Array.isArray(orginContext)) {
+        if (!orginContext || Array.isArray(orginContext) || isInvalidArray(orginContext.value)) {
           return;
         }
         const newContext = orginContext.value.flat().map(item => {
