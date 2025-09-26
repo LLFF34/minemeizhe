@@ -176,7 +176,7 @@ function join_by_comma() {
 
 function cypress_run_spec() {
     spec=$(join_by_comma $*)
-    cypress run --spec ${spec}
+    cypress run --browser chrome  --spec ${spec}
 }
 
 function exec_meizhe() {
