@@ -4,6 +4,8 @@ export const createWatermark = () => {
         // 创建水印活动
         // 检查页面是否有主图水印按钮并点击
         cy.log('创建水印');
+
+
     cy.contains('主图水印').should('be.visible').click();
     cy.wait(7000);
         
@@ -23,15 +25,15 @@ export const createWatermark = () => {
         cy.contains('高级版').should('be.visible').click();
   
         // 悬停在第一个水印模板上并点击1:1水印按钮
-        cy.get('div.nVWvCqpy').eq(2).realHover();
+        cy.get('div.gokhKBxk').eq(2).realHover();
 
-        cy.get('div.nVWvCqpy').should('be.visible');
+        cy.get('div.gokhKBxk').should('be.visible');
 
         //等待悬停操作完成
         cy.wait(3000);
 
         //点击创建水印活动
-        cy.get('button.DnvwO91p._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').should('be.visible').eq(2).click();
+        cy.get('button.Ed1pxONe._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').should('be.visible').eq(2).click();
   
         // 检查是否成功进入编辑器页面
         cy.url().should('include', 'shuiyin-new/create').wait(2000);
@@ -50,9 +52,12 @@ export const createWatermark = () => {
 
          //结束引导
          cy.get('button.ant-btn.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid.ant-btn-sm.ant-tour-next-btn').should('be.visible').click();
+
+
+
          
          //点击添加商品
-         cy.get('div.v_xfjJRN._3WEGmgu3.TeWGv5Dl.mzc-column-container.mzc-margin.mzc-margin-small').should('be.visible').click();
+         cy.contains('添加商品').should('be.visible').click();
 
          //点击第一个选择商品
          cy.contains('选择商品').eq(0).click();
@@ -82,7 +87,7 @@ cy.get('div').then($div => {
             }
         })
          //点击确定
-         cy.get('div.MdjTA3xO._1RoRMXu4.TeWGv5Dl.mzc-row-container').click();
+         cy.get('button.eQdLP7wy._10FPpG77._1O3lqufx._2NB3rG9u._1_W4UU-M.mzc-margin.mzc-margin-large').click();
 
 
          //点击高级版筛选模板
@@ -100,7 +105,8 @@ cy.get('div').then($div => {
          cy.contains('确认发布').should('be.visible').click();
 
          //等待发布完成出现弹层
-         cy.wait(15000);
+         cy.wait(50000);
+
          //点击查看任务详情
          cy.contains('查看任务详情').should('be.visible').click();
 

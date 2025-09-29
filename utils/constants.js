@@ -8,7 +8,7 @@ function removeProjectPathPrefix(name, dirPath) {
 }
 const isDev = process.env.NODE_ENV === 'development';
 const titlePrefix = isDev ? `[开发环境] ${process.env.TEST_ENV_ADDR}` : '[线上环境]';
-const sessionId = process.env.SESSION_ID || 'b8500172-6aa4-475d-934f-c432fc1b7103';
+const sessionId = process.env.SESSION_ID || '4b2e8c51-87f2-4540-9676-f63d9ace9e7f';
 const feishuToken = process.env.FEISHU_TOKEN || 'f131644d-a3a1-48d6-a96d-ccd87a72291b';
 const ignoreSuccessfulReport = process.env.SUCCESSFUL_REPORT_BEEN_SENT === 'false';
 const jenkinsReportUrl = process.env.JENKINS_REPORT_URL || '';

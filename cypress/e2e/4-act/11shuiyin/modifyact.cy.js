@@ -12,13 +12,13 @@ export const modifyact = () => {
 
 
     // hover悬停水印时间
-    cy.get('div.uaxnSlQq._3WEGmgu3.mzc-row-container.mzc-margin.mzc-margin-small')
+    cy.get('div.joCWFJg4._3WEGmgu3.mzc-row-container.mzc-margin.mzc-margin-small')
         .eq(0)
         .realHover();
     cy.wait(2000);
 
     // 点击修改水印活动时间icon
-    cy.get('i.icon.icon-bianjiline._1gtuj15A.mzc-margin.mzc-margin-xs._2jWb2Uc6.T8kUm6T4')
+    cy.get('i.icon.icon-bianjiline._1gtuj15A.mzc-margin.mzc-margin-xs._2jWb2Uc6.BSgjUrfZ')
         .eq(0)
         .click();
 
@@ -53,13 +53,13 @@ export const modifyact = () => {
     cy.wait(2000);
 
     // 点击修改水印活动名称icon
-    cy.get('i.icon.icon-bianjiline._1gtuj15A.mzc-margin.mzc-margin-xs._2jWb2Uc6.qJ1Pj6Ty')
+    cy.get('i.icon.icon-bianjiline._1gtuj15A.mzc-margin.mzc-margin-xs._2jWb2Uc6.TMWt50pR')
         .should('be.visible')
         .eq(0)
         .click();
 
     // 填入'修改名称'
-    cy.get('input.dRXgwD7V.Ns1bnhKQ')
+    cy.get('input.WJdFOZUo.Ns1bnhKQ')
         .eq(0)
         .type('修改名称');
 

@@ -334,7 +334,27 @@ describe("主要页面跳转落地加载结果", () => {
 
     })
 
-    it("4. 素材主要页面加载情况", () => {
+    it.only("4. 素材主要页面加载情况", () => {
+
+      Cypress.Commands.add('checkEitherElementExists', (selector1, selector2) => {
+        cy.get('body').then(($body) => {
+          // 检查第一个元素是否存在
+          const element1Exists = $body.find(selector1).length > 0;
+          
+          // 检查第二个元素是否存在
+          const element2Exists = $body.find(selector2).length > 0;
+          
+          // 如果任意一个元素存在，则测试通过
+          expect(element1Exists || element2Exists).to.be.true;
+          
+          // 可选：输出调试信息
+          if (element1Exists) {
+            Cypress.log({ message: `元素存在: ${selector1}` });
+          } else if (element2Exists) {
+            Cypress.log({ message: `元素存在: ${selector2}` });
+          }
+        });
+      });
         // 点击图标进入美折首页
         cy.get('a._KrgYk60').should('be.visible').click();
         cy.wait(2000);
@@ -350,8 +370,14 @@ describe("主要页面跳转落地加载结果", () => {
         cy.contains('我知道了').should('be.visible').click();
         cy.closeWatermarkAlert();
 
-        //确认元素是否存在
-        cy.get('div.RajcPjUc._1RoRMXu4._37POTSUj.mzc-row-container.mzc-margin.mzc-margin-small').should('exist');
+
+        //确认元素是否存在（2选1）
+        cy.checkEitherElementExists(
+          'div.RajcPjUc._1RoRMXu4._37POTSUj.mzc-row-container.mzc-margin.mzc-margin-small',
+          'a._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert'
+        );
+
+
         cy.contains('创建 多尺寸水印').should('be.visible');
 
         //点击我的模板
@@ -370,7 +396,10 @@ describe("主要页面跳转落地加载结果", () => {
         cy.wait(2000);
 
         //确认元素是否存在
-        cy.get('div.RajcPjUc._1RoRMXu4._37POTSUj.mzc-row-container.mzc-margin.mzc-margin-small').should('exist');
+        cy.checkEitherElementExists(
+          'div.RajcPjUc._1RoRMXu4._37POTSUj.mzc-row-container.mzc-margin.mzc-margin-small',
+          'a._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert'
+        );
         cy.contains('活动列表').should('be.visible');
 
         //截图

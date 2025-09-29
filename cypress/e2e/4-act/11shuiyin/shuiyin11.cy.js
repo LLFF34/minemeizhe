@@ -29,7 +29,7 @@ describe("1:1水印功能完整流程测试", () => {
         watermarkTest.addproducts();
     });
 
-    it.only("6. 复制活动", () => {
+    it("6. 复制活动", () => {
         watermarkTest.copyactivity();
     });
 
