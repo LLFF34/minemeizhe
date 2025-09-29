@@ -12,6 +12,14 @@ const sessionId = process.env.SESSION_ID || '4b2e8c51-87f2-4540-9676-f63d9ace9e7
 const feishuToken = process.env.FEISHU_TOKEN || 'f131644d-a3a1-48d6-a96d-ccd87a72291b';
 const ignoreSuccessfulReport = process.env.SUCCESSFUL_REPORT_BEEN_SENT === 'false';
 const jenkinsReportUrl = process.env.JENKINS_REPORT_URL || '';
+const enableServicesSet = new Set((process.env.ENABLE_SERVICES || 'meizhe mshow sms kanjia shuiyin').split(' ').filter(i => i));
+const enableServices = {
+    meizhe: enableServicesSet.has('meizhe'),
+    mshow: enableServicesSet.has('mshow'),
+    sms: enableServicesSet.has('sms'),
+    kanjia: enableServicesSet.has('kanjia'),
+    shuiyin: enableServicesSet.has('shuiyin'),
+}
 
 const reportName = 'mochawesome-report';
 const reportPath = path.join(projectPath, reportName);
@@ -57,5 +65,6 @@ module.exports = {
     screenshotsName,
     screenshotsPath,
     reporterOptions,
+    enableServices,
     removeProjectPathPrefix,
 }

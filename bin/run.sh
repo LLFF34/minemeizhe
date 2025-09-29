@@ -17,6 +17,7 @@ fi
 BUILD_HOME=${ROOT_DIR}
 BUILD_IMAGE=${BUILD_IMAGE:-"mz-ui-test"}
 BUILD_TAG="cypress"
+spec_files=()
 
 function print_success() {
     echo -e "\033[32m$1\033[0m"
@@ -85,22 +86,14 @@ function print_help() {
     print_sub_text "bash $0 page"
     print_text "7. 执行报告推送到飞书:"
     print_sub_text "bash $0 report"
-    print_text "8. 执行满减模块:"
-    print_sub_text "bash $0 promotion_mj"
-    print_text "9. 执行折扣模块:"
-    print_sub_text "bash $0 promotion_zk"
+    print_text "8. 构建Docker镜像:"
+    print_sub_text "bash $0 build"
+    print_text "9. 执行促销等常规模块:"
+    print_sub_text "bash $0 meizhe"
     print_text "10. 执行素材测试套件:"
     print_sub_text "bash $0 shuiyin"
-    print_text "11. 执行关注有礼:"
-    print_sub_text "bash $0 wireless_gzyl"
-    print_text "12. 执行幸运抽奖:"
-    print_sub_text "bash $0 wireless_xycj"
-    print_text "13. 构建Docker镜像:"
-    print_sub_text "bash $0 build"
-    print_text "14. 本地运行CI:"
-    print_sub_text "bash $0 ci"
-    print_text "14. Docker运行CI:"
-    print_sub_text "bash $0 docker ci"
+    print_text "11. 执行互动测试套件:"
+    print_sub_text "bash $0 kanjia"
 }
 
 function exec_get_code() {
@@ -164,7 +157,7 @@ function exec_login_by_token() {
     fi
 
     print_success "用户: ${nick}, Token: ${token}, 执行登录操作"
-    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?access_token=${token}&user_nick=${nick}&form=a&fmt=json" | jq
+    curl -H "Cookie: session=${SESSION_ID};super_id=${SESSION_ID}" "${schema}://meizhe.meideng.net/user/cb?access_token=${token}&user_nick=${nick}&w2_expires_in=1800&form=a&fmt=json" | jq
     print_empty_line
 
     print_success "执行获取用户信息操作"
@@ -176,46 +169,69 @@ function cypress() {
     npx cypress $*
 }
 
+function join_by_comma() {
+    local IFS=','  # 设置分隔符为逗号
+    echo "$*"      # 拼接所有参数
+}
+
 function cypress_run_spec() {
-    cypress run --spec $*
+    spec=$(join_by_comma $*)
+    cypress run --browser chrome  --spec ${spec}
 }
 
-function exec_page() {
-    print_success "执行全页面加载情况"
-    cypress_run_spec cypress/e2e/ymjiazaijieguo.cy.js
+function exec_meizhe() {
+    spec_files+=(
+        cypress/e2e/1-myproject/meizhe2012/main-process-putongzhekou.cy.js
+        cypress/e2e/1-myproject/meizhe2012/main-process-manjian.cy.js
+    )
 }
 
-function exec_promotion_mj() {
-    print_success "执行满减模块"
-    cypress_run_spec cypress/e2e/1-myproject/meizhe2012/main-process-manjian.cy.js
-}
-
-function exec_promotion_zk() {
-    print_success "执行折扣模块"
-    cypress_run_spec cypress/e2e/1-myproject/meizhe2012/main-process-putongzhekou.cy.js
+function exec_kanjia() {
+    spec_files+=(
+        cypress/e2e/5-hudong/gzyl/gzyl.cy.js
+        cypress/e2e/5-hudong/xycj/xycj.cy.js
+    )
 }
 
 function exec_shuiyin() {
-    print_success "执行素材测试套件"
-    cypress_run_spec cypress/e2e/4-act/act-suite.cy.js
+    spec_files+=(
+        cypress/e2e/4-act/act-suite.cy.js
+    )
 }
 
-
-function exec_wireless_gzyl() {
-    print_success "执行关注有礼"
-    cypress_run_spec cypress/e2e/5-hudong/gzyl.cy.js
+function exec_mshow() {
+    spec_files+=(
+    )
 }
 
-function exec_wireless_xycj() {
-    print_success "执行幸运抽奖"
-    cypress_run_spec cypress/e2e/5-hudong/xycj.cy.js
+function exec_sms() {
+    spec_files+=(
+    )
+}
+
+function exec_page() {
+    spec_files+=(
+        cypress/e2e/ymjiazaijieguo.cy.js
+    )
+}
+
+function exec_e2e() {
+    if [[ ${#spec_files[@]} -eq 0 ]]; then
+        return 0
+    fi
+    cypress_run_spec ${spec_files[@]}
 }
 
 function exec_report {
     node utils/generate-feishu-report.js
 }
 
+
 function exec_dbus {
+    if [[ $(service dbus status | grep -c "failed") -eq 0 ]]; then
+        print_warning "dbus 已启动，跳过执行。"
+        return
+    fi
     # 启动系统级 DBus 服务
     service dbus start
     sleep 1
@@ -250,7 +266,7 @@ function main() {
             load_env
             exec_"${cmd}" "$@"
             ;;
-        report|page|promotion_mj|promotion_zk|shuiyin|wireless_gzyl|wireless_xycj)
+        report|page|meizhe|mshow|sms|kanjia|shuiyin)
             load_env
             exec_"${cmd}" "$@"
             ;;
@@ -258,6 +274,7 @@ function main() {
             BUILD_HOME=${BUILD_HOME} BUILD_IMAGE=${BUILD_IMAGE} BUILD_TAG=${BUILD_TAG} bash ./bin/build_image.sh
             ;;
         docker)
+            remaining_args=("$@")
             load_env
             print_success "启动容器测试, 报告目录: ${MOCHAWESOME_REPORT_DIR}, 截图目录: ${SCREENSHOTS_DIR}"
             container_name="${BUILD_IMAGE}_docker_ci"
@@ -273,21 +290,22 @@ function main() {
                 -e SUCCESSFUL_REPORT_BEEN_SENT=${SUCCESSFUL_REPORT_BEEN_SENT} \
                 -e JENKINS_REPORT_URL=${JENKINS_REPORT_URL} \
                 -e SCREENSHOTS_NAME=${SCREENSHOTS_NAME} \
+                -e ENABLE_SERVICES="${ENABLE_SERVICES}" \
                 ${BUILD_IMAGE}:${BUILD_TAG} \
-                bash -c "bash ./bin/run.sh $@"
+                bash -c "bash ./bin/run.sh ${remaining_args[*]}"
             ;;
         ci)
             load_env
             exec_login_by_token "$@"
-            grep -q 'docker' /proc/1/cgroup && exec_dbus || true
-            echo "DBUS_SESSION_BUS_ADDRESS: ${DBUS_SESSION_BUS_ADDRESS}"
-            exec_page || true
-            exec_report
+
+            for i in "dbus" "page" "e2e" "report"; do
+                exec_"${i}" || true
+            done
             ;;
         batch)
             load_env
             for i in "$@"; do
-                exec_"${i}"
+                exec_"${i}" || true
             done
             ;;
         -h | --help)
