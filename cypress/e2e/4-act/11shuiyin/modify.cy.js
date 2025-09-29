@@ -28,7 +28,7 @@ export const modifyWatermark = () => {
       cy.contains('高级版').should('be.visible').eq(0).click().wait(2000);
 
       //点击第三个模板
-      cy.get('div.Q8_T2tj0._3WEGmgu3.TeWGv5Dl.mzc-row-container').should('be.visible').eq(0).click().wait(2000);
+      cy.get('div.DGh_FiWM._3WEGmgu3.TeWGv5Dl.mzc-row-container').should('be.visible').eq(0).click().wait(2000);
 
       //弹层提示[确定]应用
       cy.get('button._10FPpG77._1O3lqufx._2NB3rG9u._1CC5_bmo.mzc-margin.mzc-margin-medium-horz.mzc-margin-small-vert').should('be.visible').eq(0).click();

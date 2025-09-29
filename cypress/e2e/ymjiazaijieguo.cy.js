@@ -434,7 +434,7 @@ describe("主要页面跳转落地加载结果", () => {
         cy.screenshot('创建1:1水印页面');
 
         //点击 弹窗x
-        cy.get('path').should('be.visible').click();
+        cy.get('button.ant-tour-close').should('be.visible').click();
 
           // 点击图标进入美折首页
           cy.get('a._3LGKM2qI._19pDre2v._3DfKlmEC.mzc-margin.mzc-margin-medium.sV2nElL9').should('be.visible').click();
