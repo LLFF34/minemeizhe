@@ -20,7 +20,7 @@ describe('普通折扣主流程', () =>{
         //关闭目前存在的全局弹窗
         // cy.get('button.mz-modal-adv-close-button').then(($cls_popwin)=>{
         //     if($cls_popwin!== null){
-        //         //元素存在时的操作
+        //         //元素存在时的操作111
         //         cy.log('elements exist');
         //         cy.get($cls_popwin).click();
         //     }
