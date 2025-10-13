@@ -40,7 +40,7 @@ describe('普通折扣主流程', () =>{
         cy.get('input[value="优惠促销"]').click({force:true}).wait(1000);
         cy.contains('热卖促销').click().wait(1000);
         //验证页面关键元素存在
-        cy.contains('开始时间').should('be.visible');
+        cy.contains('开始时间').should('be.visible');111
         cy.contains('结束时间').should('be.visible');
         cy.contains('结束提醒').should('be.visible');
         //切换至首件优惠--限购2件--再切换回不限购
