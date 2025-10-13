@@ -33,3 +33,19 @@ Cypress.Commands.add('closeWatermarkAlert', () => {
     }
   });
 });
+Cypress.Commands.add('closePopup',()=>{
+  cy.get('body').then(($body) => {
+      const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
+      const global_tip1_close = $body.find('button.ant-tour-close:visible');
+      const global_tip2_close = $body.find('button.mzc-margin-large-horz:contains("知道了")');
+      if (global_popwin_close.length !== 0) {
+        cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
+      }
+      if (global_tip1_close.length !== 0){
+        cy.wrap(global_tip1_close).click();
+      }
+      if (global_tip2_close.length !== 0){
+        cy.wrap(global_tip2_close).click();
+      }
+    });
+})

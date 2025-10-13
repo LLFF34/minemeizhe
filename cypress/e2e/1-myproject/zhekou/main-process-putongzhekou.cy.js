@@ -25,12 +25,7 @@ describe('普通折扣主流程', () =>{
         //         cy.get($cls_popwin).click();
         //     }
         // })
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-          });
+        cy.closePopup();
         //获取到美折首页上方促销按钮,并保持悬浮
         cy.get('ul>li').eq(0).trigger('mouseover').wait(1000);
         //点击‘折扣/减价’
@@ -40,17 +35,12 @@ describe('普通折扣主流程', () =>{
     })
     it('成功创建普通折扣活动',()=>{
         cy.visit('https://meizhe.meideng.net/huodong/zhekou-create').wait(2000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-          });
+        cy.closePopup();
         //切换价格标签为‘热卖促销’
         cy.get('input[value="优惠促销"]').click({force:true}).wait(1000);
         cy.contains('热卖促销').click().wait(1000);
         //验证页面关键元素存在
-        cy.contains('开始时间').should('be.visible');111
+        cy.contains('开始时间').should('be.visible');
         cy.contains('结束时间').should('be.visible');
         cy.contains('结束提醒').should('be.visible');
         //切换至首件优惠--限购2件--再切换回不限购
@@ -58,10 +48,12 @@ describe('普通折扣主流程', () =>{
         cy.get('i.icon-danxuan').eq(1).click().wait(1000);
         //使用selector定位元素
         //cy.get("#main-content > div > div.mzc-column-container.mzc-margin.mzc-margin-small > div > div:nth-child(5) > div.BYLQkoJX.kfmTPc9a._1RoRMXu4.mzc-row-container > div._3vjyxRQZ._1RoRMXu4.mzc-row-container.mzc-margin.mzc-margin-small > div > div > label._1pBIOq_D.DamWxi8E._3GrHH1De.mzc-margin.mzc-margin-large > div > div > input").clear().type('2');
-        cy.get('span').filter(':contains("件")').eq(2).prev().as('yhxgfj');
-        cy.get('@yhxgfj').clear().wait(500).type('2');
+        cy.get('i.icon-danxuanfill').eq(0).closest('label').within(()=>{
+          cy.get('input').eq(1).clear().wait(500).type('2');
+        })
+        
         cy.get('i.icon-danxuan').eq(0).click().wait(500);
-        //切换到指定客户，检测价格标签是否改变，再切换回不限，检测价格标签是否改变
+        //切换到指定客户，检测价格标签是否改变，再切换回不限
         cy.get('i.icon-danxuan').eq(2).click().wait(500);
         cy.get('input[value="粉丝专享"]').should('be.visible');
         cy.get('i.icon-danxuan').eq(2).click().wait(500);
@@ -105,18 +97,8 @@ describe('普通折扣主流程', () =>{
         cy.url().should('contain','/huodong/list-v2');
     }) 
     it('成功修改活动信息',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
-
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         //打开修改信息弹窗
         cy.contains('修改信息').eq(0).click().wait(2000);
         //修改价格标签为其他
@@ -148,14 +130,21 @@ describe('普通折扣主流程', () =>{
         cy.get('button').contains('今天').click().wait(1000);
         cy.contains('活动结束时间不能早于或等于开始时间').should('be.visible');
         cy.get('div').contains('今天').parent().parent().then(($tomorrow)=>{
-            if($tomorrow[0].nextElementSibling.nextElementSibling!== null){
+            if($tomorrow[0].nextElementSibling!== null){
                 //元素存在时的操作
-                cy.log('elements exist');
-                cy.get($tomorrow).next().next().click();
+                if($tomorrow[0].nextElementSibling.nextElementSibling!== null){
+                  //下下个元素存在
+                  cy.log('elements exist');
+                  cy.get($tomorrow).next().next().click();
+                }else{
+                  cy.get($tomorrow).parent().next().as('nextday');
+                  cy.get('@nextday').children().eq(0).click().wait(1000);
+                }
+                
             }else{
                 //元素不存在时的操作
                 cy.get($tomorrow).parent().next().as('nextday');
-                cy.get('@nextday').children().eq(0).click().wait(1000);
+                cy.get('@nextday').children().eq(1).click().wait(1000);
             }
         })
         cy.get('button').contains('今天').next().click().wait(1000);
@@ -164,17 +153,8 @@ describe('普通折扣主流程', () =>{
         cy.contains('修改成功').should('be.visible');
     })
     it('添加活动页推广正常打开',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         //点击活动页推广的添加按钮
         cy.get('div.activity-body').eq(0).within(()=>{
             cy.get('span').contains('活动页推广').next().click().wait(500);
@@ -183,17 +163,8 @@ describe('普通折扣主流程', () =>{
         cy.contains('发布活动页').should('be.visible');
     })
     it('添加关联水印跳转正确',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         //点击关联水印的添加按钮
         cy.get('div.activity-body').eq(0).within(()=>{
             cy.get('span').contains('关联水印').next().click();
@@ -202,17 +173,8 @@ describe('普通折扣主流程', () =>{
         cy.url().should('contain','shuiyin-new/create');
     })
     it('添加短信营销跳转正确',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         //点击短信营销的添加按钮
         cy.get('div.activity-body').eq(0).within(()=>{
             cy.get('span').contains('短信营销').next().click();
@@ -221,22 +183,13 @@ describe('普通折扣主流程', () =>{
         cy.url().should('contain','sms/create');
     })
     it('成功添加商品',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
         // const global_popwin=document.querySelector('button.mz-modal-adv-close-button');
         // if(global_popwin.style.display!=='none'){
         //     cy.log('elements exist');
         //     cy.wrap('button.mz-modal-adv-close-button').click();
         // }
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.closePopup();
         //打开添加商品页面并断言跳转页面url正确
         cy.contains('添加商品').eq(0).click();
         cy.url().should('contain','huodong/zhekou-add-item');
@@ -276,17 +229,8 @@ describe('普通折扣主流程', () =>{
         cy.url().should('contain','/huodong/zhekou-add-item');
     })
     it('成功修改折扣',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.contains('修改折扣').eq(0).click();
         cy.url().should('contain','/huodong/zhekou-edit-promo');
         cy.get('span').contains('批量打折').parent().parent().next().as('pldzsrk');
@@ -301,17 +245,8 @@ describe('普通折扣主流程', () =>{
         cy.url().should('contain','/huodong/list-v2');  
     })
     it('成功删除商品',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.contains('删除商品').eq(0).click();
         cy.contains('确认删除').click();
         cy.contains('至少选择一个商品').should('be.visible');
@@ -332,49 +267,36 @@ describe('普通折扣主流程', () =>{
         cy.url().should('contain','/huodong/zhekou-detail-v2');
     })
     it('成功复制活动',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.contains('更多').eq(0).trigger('mouseover');
         cy.contains('复制活动').click();
         cy.url().should('contain','/huodong/zhekou-copy-act');
     })
+    it('成功暂停活动',()=>{
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
+        cy.contains('更多').eq(0).trigger('mouseover');
+        cy.contains('暂停活动').click();
+        cy.get('span.activity-status-running').eq(0).should('contain','已暂停');
+    })
+    it('成功重启活动',()=>{
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
+        cy.contains('重启活动').eq(0).click();
+        cy.wait(2000);
+        cy.get('span.activity-status-created').first().should('contain','未开始');
+    })
     it('成功跳转自定义导出页面',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-          });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.contains('更多').eq(0).trigger('mouseover');
         cy.contains('自定义导出').click();
         cy.url().should('contain','/excel_export/commodity_information');
     })
     it('成功导入文件选择商品',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-          const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-          const global_tip1_close = $body.find('button.ant-tour-close:visible');
-          if (global_popwin_close.length !== 0) {
-            cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-          }
-          if (global_tip1_close.length !== 0){
-            cy.wrap(global_tip1_close).click();
-          }
-        });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.contains('更多').eq(0).trigger('mouseover');
         cy.contains('导入 Excel').click();
         cy.contains('导入 Excel 文件').click();
@@ -386,17 +308,8 @@ describe('普通折扣主流程', () =>{
         cy.contains('成功加入活动').should('be.visible');
     })
     it('成功导出活动表格',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-          const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-          const global_tip1_close = $body.find('button.ant-tour-close:visible');
-          if (global_popwin_close.length !== 0) {
-            cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-          }
-          if (global_tip1_close.length !== 0){
-            cy.wrap(global_tip1_close).click();
-          }
-        });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.contains('更多').eq(0).trigger('mouseover');
         cy.intercept('POST', 'https://meizhe.meideng.net/common/get_export_token').as('exportzhekou');
         cy.contains('导出 Excel').click();
@@ -409,17 +322,8 @@ describe('普通折扣主流程', () =>{
         });
     })
     it('成功跳转创建折上折页面',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-          const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-          const global_tip1_close = $body.find('button.ant-tour-close:visible');
-          if (global_popwin_close.length !== 0) {
-            cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-          }
-          if (global_tip1_close.length !== 0){
-            cy.wrap(global_tip1_close).click();
-          }
-        });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.contains('更多').eq(0).trigger('mouseover');
         cy.get('div.activity-body').eq(0).within(()=>{
           cy.contains('定时折上折').click();
@@ -427,17 +331,8 @@ describe('普通折扣主流程', () =>{
         cy.url().should('contain','/huodong/zszhekou-create');
     })
     it('成功结束活动',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            const global_tip1_close = $body.find('button.ant-tour-close:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-            if (global_tip1_close.length !== 0){
-              cy.wrap(global_tip1_close).click();
-            }
-        });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.get('i.icon-shanchu').eq(0).parent().within(()=>{
           cy.get('i.icon-shanchu').click();
         });
@@ -456,31 +351,18 @@ describe('普通折扣主流程', () =>{
         });
     })
     it('成功重开活动',()=>{
-        cy.visit('https://meizhe.meideng.net/huodong/list-stopped-v2').wait(5000);
-        cy.get('body').then(($body) => {
-            const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-            if (global_popwin_close.length !== 0) {
-              cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-            }
-        });
+        cy.visit('https://meizhe.meideng.net/huodong/list-stopped-v2').wait(2000);
+        cy.closePopup();
         cy.get('i.icon-chongkai').eq(0).click();
         cy.contains('点此完整重开').click();
         cy.url().should('contain','/huodong/zhekou-restart-act');
         cy.go('back');
+        cy.wait(1000);
         cy.get('i.icon-chongkai').eq(0).click();
         cy.contains('确认重开').click();
         cy.contains('重开完成').should('be.visible');
-        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(5000);
-        cy.get('body').then(($body) => {
-          const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-          const global_tip1_close = $body.find('button.ant-tour-close:visible');
-          if (global_popwin_close.length !== 0) {
-            cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-          }
-          if (global_tip1_close.length !== 0){
-            cy.wrap(global_tip1_close).click();
-          }
-        });
+        cy.visit('https://meizhe.meideng.net/huodong/list-v2').wait(2000);
+        cy.closePopup();
         cy.get('i.icon-shanchu').eq(0).parent().within(()=>{
           cy.get('i.icon-shanchu').click();
         });
@@ -488,12 +370,7 @@ describe('普通折扣主流程', () =>{
     })
     it('成功在已结束活动列表导出Excel',()=>{
         cy.visit('https://meizhe.meideng.net/huodong/list-stopped-v2').wait(2000);
-        cy.get('body').then(($body) => {
-          const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-          if (global_popwin_close.length !== 0) {
-            cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-          }
-        });
+        cy.closePopup();
         cy.intercept('POST', 'https://meizhe.meideng.net/common/get_export_token').as('exportzhekou');
         cy.contains('导出 Excel').click();
         cy.wait(3000);
@@ -505,12 +382,7 @@ describe('普通折扣主流程', () =>{
     })
     it('成功彻底删除折扣活动',()=>{
         cy.visit('https://meizhe.meideng.net/huodong/list-stopped-v2').wait(2000);
-        cy.get('body').then(($body) => {
-          const global_popwin_close = $body.find('button.mz-modal-adv-close-button:visible');
-          if (global_popwin_close.length !== 0) {
-            cy.wrap(global_popwin_close).click(); // 使用 cy.wrap 包装 jQuery 对象
-          }
-        });
+        cy.closePopup();
         cy.get('i.icon-yongjiushanchu').eq(0).click();
         cy.contains('不删除').click();
         cy.get('i.icon-yongjiushanchu').eq(0).click();
